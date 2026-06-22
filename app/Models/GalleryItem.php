@@ -1,0 +1,53 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Spatie\MediaLibrary\HasMedia;
+use Spatie\MediaLibrary\InteractsWithMedia;
+use Spatie\Translatable\HasTranslations;
+
+class GalleryItem extends Model implements HasMedia
+{
+    use HasFactory, InteractsWithMedia, HasTranslations;
+
+    protected $fillable = [
+        'service_id',
+        'title',
+        'slug',
+        'description',
+        'location',
+        'shoot_date',
+        'is_featured',
+        'is_active',
+        'seo_title',
+        'seo_description',
+    ];
+
+    public $translatable = [
+        'title',
+        'slug',
+        'description',
+        'location',
+        'seo_title',
+        'seo_description',
+    ];
+
+    protected $casts = [
+        'shoot_date' => 'date',
+        'is_featured' => 'boolean',
+        'is_active' => 'boolean',
+    ];
+
+    public function service()
+    {
+        return $this->belongsTo(Service::class);
+    }
+
+    public function registerMediaCollections(): void
+    {
+        $this->addMediaCollection('gallery_items_images');
+        $this->addMediaCollection('seo_images')->singleFile();
+    }
+}

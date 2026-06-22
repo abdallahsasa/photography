@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    body {
+        @apply antialiased text-gray-800 bg-white;
+    }
+}
+
+@layer utilities {
+    .glassmorphism {
+        @apply bg-white/70 backdrop-blur-md border border-white/20 shadow-lg;
+    }
+    
+    .text-gradient {
+        @apply bg-clip-text text-transparent bg-gradient-to-r from-accent to-yellow-600;
+    }
+}
+
+/* Custom Masonry support if needed or override */
+.masonry-grid {
+    column-count: 1;
+    column-gap: 1rem;
+}
+@media (min-width: 640px) {
+    .masonry-grid { column-count: 2; }
+}
+@media (min-width: 1024px) {
+    .masonry-grid { column-count: 3; }
+}
+.masonry-item {
+    break-inside: avoid;
+    margin-bottom: 1rem;
+}
+
+/* RTL overrides for specific plugins if needed */
+[dir="rtl"] .swiper-button-next {
+    transform: rotate(180deg);
+}
+[dir="rtl"] .swiper-button-prev {
+    transform: rotate(180deg);
+}

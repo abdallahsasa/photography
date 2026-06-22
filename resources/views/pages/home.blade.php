@@ -1,0 +1,209 @@
+@extends('layouts.app')
+
+@section('title', __('messages.home') . ' - ' . (\App\Models\WebsiteSetting::first()->site_name ?? config('app.name')))
+
+@section('content')
+<!-- Hero Slider -->
+<div class="relative h-screen min-h-[600px] w-full" x-data="{ swiper: null }" x-init="swiper = new Swiper($refs.heroSlider, { modules: [SwiperModules.Navigation, SwiperModules.Pagination, SwiperModules.Autoplay], autoplay: { delay: 5000 }, effect: 'fade', pagination: { el: '.swiper-pagination', clickable: true }, navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' } })">
+    <div class="swiper h-full w-full" x-ref="heroSlider">
+        <div class="swiper-wrapper">
+            @php $heroes = \App\Models\HeroSlider::where('is_active', true)->orderBy('sort_order')->get(); @endphp
+            @forelse($heroes as $hero)
+                <div class="swiper-slide relative">
+                    @if($hero->hasMedia('hero_images'))
+                        <img src="{{ $hero->getFirstMediaUrl('hero_images') }}" class="absolute inset-0 w-full h-full object-cover" alt="{{ $hero->title }}">
+                    @else
+                        <div class="absolute inset-0 w-full h-full bg-gray-900"></div>
+                    @endif
+                    <div class="absolute inset-0 bg-black/40"></div>
+                    <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-4">
+                        <h1 class="font-serif text-4xl md:text-6xl text-white font-bold mb-4 drop-shadow-lg" data-swiper-parallax="-300">{{ $hero->title }}</h1>
+                        @if($hero->subtitle)
+                            <p class="text-xl md:text-2xl text-gray-200 mb-8 drop-shadow-md" data-swiper-parallax="-200">{{ $hero->subtitle }}</p>
+                        @endif
+                        @if($hero->button_text && $hero->button_url)
+                            <a href="{{ $hero->button_url }}" class="bg-accent text-white px-8 py-3 rounded-full text-lg font-medium hover:bg-white hover:text-accent transition-colors duration-300" data-swiper-parallax="-100">
+                                {{ $hero->button_text }}
+                            </a>
+                        @endif
+                    </div>
+                </div>
+            @empty
+                <div class="swiper-slide relative bg-gray-900 flex flex-col items-center justify-center text-center px-4">
+                    <h1 class="font-serif text-4xl md:text-6xl text-white font-bold mb-4">Timeless Photography</h1>
+                    <p class="text-xl md:text-2xl text-gray-200 mb-8">Capturing your best moments</p>
+                    <div class="flex space-x-4 rtl:space-x-reverse">
+                        <a href="{{ route('services.index') }}" class="bg-accent text-white px-8 py-3 rounded-full hover:bg-white hover:text-accent transition-colors duration-300">{{ __('messages.view_services') }}</a>
+                        <a href="{{ route('pricing') }}" class="bg-white/20 backdrop-blur border border-white/40 text-white px-8 py-3 rounded-full hover:bg-white hover:text-primary transition-colors duration-300">{{ __('messages.view_prices') }}</a>
+                    </div>
+                </div>
+            @endforelse
+        </div>
+        <div class="swiper-pagination"></div>
+        <div class="swiper-button-prev !text-white/70 hover:!text-white"></div>
+        <div class="swiper-button-next !text-white/70 hover:!text-white"></div>
+    </div>
+</div>
+
+<!-- Services Section with Mini Galleries -->
+<section class="py-20 bg-gray-50">
+    <div class="container mx-auto px-4 md:px-8">
+        <div class="text-center mb-16">
+            <h2 class="font-serif text-3xl md:text-4xl font-bold text-primary mb-4">{{ __('messages.our_services') }}</h2>
+            <div class="w-24 h-1 bg-accent mx-auto"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            @foreach(\App\Models\Service::where('is_active', true)->orderBy('sort_order')->take(6)->get() as $service)
+                <div class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300 group">
+                    <!-- Mini Gallery Slider -->
+                    <div class="relative h-64 w-full" x-data="{ swiper: null }" x-init="swiper = new Swiper($refs.miniSlider, { modules: [SwiperModules.Navigation, SwiperModules.Pagination], pagination: { el: '.swiper-pagination', clickable: true } })">
+                        <div class="swiper h-full w-full" x-ref="miniSlider">
+                            <div class="swiper-wrapper">
+                                @forelse($service->getMedia('services_gallery') as $media)
+                                    <div class="swiper-slide">
+                                        <img src="{{ $media->getUrl() }}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="{{ $service->title }}">
+                                    </div>
+                                @empty
+                                    <div class="swiper-slide bg-gray-200 flex items-center justify-center">
+                                        <span class="text-gray-400">No images</span>
+                                    </div>
+                                @endforelse
+                            </div>
+                            <div class="swiper-pagination"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary mb-2">{{ $service->title }}</h3>
+                        <p class="text-gray-600 mb-4 line-clamp-2">{{ $service->short_description }}</p>
+                        <div class="flex items-center justify-between border-t border-gray-100 pt-4 mt-4">
+                            @if($service->starting_price)
+                                <span class="text-accent font-bold">{{ __('messages.starting_from') }} ${{ number_format($service->starting_price) }}</span>
+                            @else
+                                <span></span>
+                            @endif
+                            <a href="{{ route('services.show', $service->slug) }}" class="text-primary font-medium hover:text-accent flex items-center space-x-1 rtl:space-x-reverse transition-colors">
+                                <span>{{ __('messages.view_details') }}</span>
+                                <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            @endforeach
+        </div>
+        
+        <div class="text-center mt-12">
+            <a href="{{ route('services.index') }}" class="inline-block border-2 border-primary text-primary px-8 py-3 rounded-full hover:bg-primary hover:text-white transition-colors duration-300 font-medium">
+                {{ __('messages.view_all_services') }}
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Gallery Masonry Preview -->
+<section class="py-20 bg-white">
+    <div class="container mx-auto px-4 md:px-8">
+        <div class="text-center mb-16">
+            <h2 class="font-serif text-3xl md:text-4xl font-bold text-primary mb-4">{{ __('messages.featured_gallery') }}</h2>
+            <div class="w-24 h-1 bg-accent mx-auto"></div>
+        </div>
+
+        <div class="masonry-grid" x-data x-init="let lightbox = new PhotoSwipeLightbox({ gallery: '#featured-gallery', children: 'a', pswpModule: () => import('photoswipe') }); lightbox.init();">
+            <div id="featured-gallery">
+                @foreach(\App\Models\GalleryItem::where('is_featured', true)->where('is_active', true)->take(9)->get() as $item)
+                    @if($media = $item->getFirstMedia('gallery_items_images'))
+                        <div class="masonry-item relative group overflow-hidden rounded-lg">
+                            <a href="{{ $media->getUrl() }}" 
+                               data-pswp-width="{{ $media->getCustomProperty('width', 1920) }}" 
+                               data-pswp-height="{{ $media->getCustomProperty('height', 1080) }}" 
+                               target="_blank" class="block w-full h-full">
+                                <img src="{{ $media->getUrl() }}" alt="{{ $item->title }}" class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy" />
+                                <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center flex-col text-white p-4">
+                                    <h4 class="font-bold text-lg text-center">{{ $item->title }}</h4>
+                                    @if($item->service)
+                                        <span class="text-sm text-accent mt-2">{{ $item->service->title }}</span>
+                                    @endif
+                                </div>
+                            </a>
+                        </div>
+                    @endif
+                @endforeach
+            </div>
+        </div>
+
+        <div class="text-center mt-12">
+            <a href="{{ route('gallery') }}" class="inline-block bg-primary text-white px-8 py-3 rounded-full hover:bg-accent transition-colors duration-300 font-medium">
+                {{ __('messages.view_full_gallery') }}
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials -->
+<section class="py-20 bg-primary text-white">
+    <div class="container mx-auto px-4 md:px-8">
+        <div class="text-center mb-16">
+            <h2 class="font-serif text-3xl md:text-4xl font-bold mb-4">{{ __('messages.client_testimonials') }}</h2>
+            <div class="w-24 h-1 bg-accent mx-auto"></div>
+        </div>
+
+        <div class="relative max-w-4xl mx-auto" x-data="{ swiper: null }" x-init="swiper = new Swiper($refs.testimonialSlider, { modules: [SwiperModules.Navigation, SwiperModules.Pagination, SwiperModules.Autoplay], autoplay: { delay: 6000 }, pagination: { el: '.swiper-pagination', clickable: true } })">
+            <div class="swiper" x-ref="testimonialSlider">
+                <div class="swiper-wrapper mb-12">
+                    @forelse(\App\Models\Testimonial::where('is_active', true)->get() as $testimonial)
+                        <div class="swiper-slide text-center px-4 md:px-12">
+                            <div class="text-accent mb-6 flex justify-center">
+                                @for($i = 0; $i < $testimonial->rating; $i++)
+                                    <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                                @endfor
+                            </div>
+                            <p class="text-xl md:text-2xl font-serif italic text-gray-300 mb-8 leading-relaxed">"{{ $testimonial->text }}"</p>
+                            <div class="flex items-center justify-center space-x-4 rtl:space-x-reverse">
+                                @if($testimonial->hasMedia('testimonials_photos'))
+                                    <img src="{{ $testimonial->getFirstMediaUrl('testimonials_photos') }}" class="w-16 h-16 rounded-full object-cover border-2 border-accent">
+                                @endif
+                                <div class="text-start rtl:text-end">
+                                    <h4 class="font-bold text-lg">{{ $testimonial->client_name }}</h4>
+                                    @if($testimonial->service)
+                                        <p class="text-sm text-accent">{{ $testimonial->service->title }}</p>
+                                    @endif
+                                </div>
+                            </div>
+                        </div>
+                    @empty
+                        <div class="swiper-slide text-center">
+                            <p class="text-xl text-gray-400">No testimonials yet.</p>
+                        </div>
+                    @endforelse
+                </div>
+                <div class="swiper-pagination"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="py-24 bg-gray-50 text-center relative overflow-hidden">
+    <!-- Decorative elements -->
+    <div class="absolute top-0 left-0 w-64 h-64 bg-accent/10 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
+    <div class="absolute bottom-0 right-0 w-64 h-64 bg-accent/10 rounded-full blur-3xl translate-x-1/2 translate-y-1/2"></div>
+    
+    <div class="container mx-auto px-4 relative z-10">
+        <h2 class="font-serif text-4xl md:text-5xl font-bold text-primary mb-6">{{ __('messages.ready_to_book') }}</h2>
+        <p class="text-xl text-gray-600 mb-10 max-w-2xl mx-auto">{{ __('messages.cta_description') }}</p>
+        <div class="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-6 rtl:space-x-reverse">
+            <a href="{{ route('contact') }}" class="w-full sm:w-auto bg-primary text-white px-10 py-4 rounded-full text-lg font-bold hover:bg-accent transition-colors duration-300 shadow-xl">
+                {{ __('messages.contact_us') }}
+            </a>
+            @php $whatsapp = \App\Models\WebsiteSetting::first()?->whatsapp_number; @endphp
+            @if($whatsapp)
+                <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $whatsapp) }}" target="_blank" class="w-full sm:w-auto bg-[#25D366] text-white px-10 py-4 rounded-full text-lg font-bold hover:bg-[#128C7E] transition-colors duration-300 shadow-xl flex items-center justify-center space-x-2 rtl:space-x-reverse">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.418-.099.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.031 22.069c-1.771 0-3.421-.453-4.839-1.233l-5.385 1.413 1.44-5.234c-.84-1.464-1.321-3.155-1.321-4.966 0-5.518 4.482-10 10-10s10 4.482 10 10-4.482 10-10 10z"/></svg>
+                    <span>WhatsApp</span>
+                </a>
+            @endif
+        </div>
+    </div>
+</section>
+@endsection

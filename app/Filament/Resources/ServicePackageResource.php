@@ -1,0 +1,114 @@
+<?php
+
+namespace App\Filament\Resources;
+
+use App\Filament\Resources\ServicePackageResource\Pages;
+use App\Filament\Resources\ServicePackageResource\RelationManagers;
+use App\Models\ServicePackage;
+use Filament\Forms;
+use Filament\Forms\Form;
+use Filament\Resources\Resource;
+use Filament\Resources\Concerns\Translatable;
+use Filament\Tables;
+use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\SoftDeletingScope;
+
+class ServicePackageResource extends Resource
+{
+    use Translatable;
+
+    protected static ?string $model = ServicePackage::class;
+
+    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+
+    public static function form(Form $form): Form
+    {
+        return $form
+            ->schema([
+                Forms\Components\Select::make('service_id')
+                    ->relationship('service', 'title')
+                    ->searchable()
+                    ->preload()
+                    ->required(),
+                Forms\Components\TextInput::make('title')
+                    ->required(),
+                Forms\Components\TextInput::make('price')
+                    ->numeric()
+                    ->required(),
+                Forms\Components\TextInput::make('duration')
+                    ->placeholder('e.g. 1 Hour, 3 Corners')
+                    ->maxLength(255),
+                Forms\Components\TextInput::make('edited_photos_count')
+                    ->numeric()
+                    ->placeholder('Number of edited photos'),
+                Forms\Components\TextInput::make('delivery_time')
+                    ->placeholder('e.g. 4-5 Days, 1 Week')
+                    ->maxLength(255),
+                Forms\Components\TagsInput::make('features')
+                    ->placeholder('Add a feature and press Enter')
+                    ->columnSpanFull(),
+                Forms\Components\Toggle::make('is_featured')
+                    ->required(),
+                Forms\Components\TextInput::make('sort_order')
+                    ->required()
+                    ->numeric()
+                    ->default(0),
+            ]);
+    }
+
+    public static function table(Table $table): Table
+    {
+        return $table
+            ->columns([
+                Tables\Columns\TextColumn::make('service.title')
+                    ->sortable()
+                    ->searchable(),
+                Tables\Columns\TextColumn::make('title')
+                    ->searchable()
+                    ->sortable(),
+                Tables\Columns\TextColumn::make('price')
+                    ->numeric()
+                    ->sortable(),
+                Tables\Columns\TextColumn::make('edited_photos_count')
+                    ->numeric()
+                    ->sortable(),
+                Tables\Columns\IconColumn::make('is_featured')
+                    ->boolean(),
+                Tables\Columns\TextColumn::make('sort_order')
+                    ->numeric()
+                    ->sortable(),
+                Tables\Columns\TextColumn::make('created_at')
+                    ->dateTime()
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
+            ])
+            ->filters([
+                //
+            ])
+            ->actions([
+                Tables\Actions\EditAction::make(),
+            ])
+            ->bulkActions([
+                Tables\Actions\BulkActionGroup::make([
+                    Tables\Actions\DeleteBulkAction::make(),
+                ]),
+            ]);
+    }
+
+    public static function getRelations(): array
+    {
+        return [
+            //
+        ];
+    }
+
+    public static function getPages(): array
+    {
+        return [
+            'index' => Pages\ListServicePackages::route('/'),
+            'create' => Pages\CreateServicePackage::route('/create'),
+            'edit' => Pages\EditServicePackage::route('/{record}/edit'),
+        ];
+    }
+}
