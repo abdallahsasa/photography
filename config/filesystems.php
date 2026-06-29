@@ -40,8 +40,8 @@ return [
 
         'public' => [
             'driver' => 'local',
-            'root' => public_path('uploads'),
-            'url' => env('APP_URL').'/uploads',
+            'root' => env('PUBLIC_STORAGE_ROOT', public_path('uploads')),
+            'url' => env('PUBLIC_STORAGE_URL', '/uploads'),
             'visibility' => 'public',
             'throw' => false,
             'report' => false,

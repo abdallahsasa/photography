@@ -20,7 +20,7 @@ class ServicePackageResource extends Resource
 
     protected static ?string $model = ServicePackage::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+    protected static ?string $navigationIcon = 'heroicon-o-tag';
 
     public static function form(Form $form): Form
     {

@@ -41,3 +41,7 @@
 [dir="rtl"] .swiper-button-prev {
     transform: rotate(180deg);
 }
+
+[x-cloak] {
+    display: none !important;
+}

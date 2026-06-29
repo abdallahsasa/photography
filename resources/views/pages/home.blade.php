@@ -45,6 +45,90 @@
     </div>
 </div>
 
+<!-- Behind the Lens Assembly Section -->
+<section class="relative h-[250vh] bg-neutral-950 text-white select-none" id="camera-assembly-section" x-data="{ 
+    progress: 0,
+    handleScroll() {
+        const rect = $el.getBoundingClientRect();
+        const start = rect.top;
+        const scrollDistance = rect.height - window.innerHeight;
+        if (scrollDistance > 0) {
+            this.progress = Math.min(Math.max(-start / scrollDistance, 0), 1);
+        }
+    }
+}" @scroll.window="handleScroll()">
+    
+    <!-- Sticky Content Wrapper -->
+    <div class="sticky top-0 h-screen w-full flex items-center overflow-hidden bg-neutral-950" 
+         style="background: radial-gradient(circle at center, #262626 0%, #0a0a0a 100%);">
+        <!-- Retro Futuristic Tech Grid Background -->
+        <div class="absolute inset-0 opacity-10 bg-[linear-gradient(to_right,#808080_1px,transparent_1px),linear-gradient(to_bottom,#808080_1px,transparent_1px)] bg-[size:40px_40px]"></div>
+        
+        <div class="container mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-2 gap-12 items-center h-full relative z-10">
+            <!-- Text Steps (Left) -->
+            <div class="relative h-[50vh] md:h-[60vh] flex flex-col justify-center order-2 md:order-1">
+                <!-- Step 1 -->
+                <div class="absolute inset-0 flex flex-col justify-center transition-all duration-500 transform"
+                     :class="progress < 0.35 ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-4 pointer-events-none'">
+                    <span class="text-accent text-sm font-bold tracking-widest uppercase mb-2">01 / OPTICS</span>
+                    <h3 class="font-serif text-3xl md:text-5xl font-bold mb-4">Precision Glass</h3>
+                    <p class="text-gray-400 text-lg leading-relaxed max-w-md">
+                        Every shot begins with state-of-the-art optical components designed to capture every photon with perfect fidelity.
+                    </p>
+                </div>
+                
+                <!-- Step 2 -->
+                <div class="absolute inset-0 flex flex-col justify-center transition-all duration-500 transform"
+                     :class="(progress >= 0.35 && progress < 0.7) ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'"
+                     x-cloak>
+                    <span class="text-accent text-sm font-bold tracking-widest uppercase mb-2">02 / BAYONET LOCK</span>
+                    <h3 class="font-serif text-3xl md:text-5xl font-bold mb-4">Tactile Connection</h3>
+                    <p class="text-gray-400 text-lg leading-relaxed max-w-md">
+                        As the lens aligns to the body, mechanical and electronic elements sync to guarantee microsecond communication.
+                    </p>
+                </div>
+                
+                <!-- Step 3 -->
+                <div class="absolute inset-0 flex flex-col justify-center transition-all duration-500 transform"
+                     :class="progress >= 0.7 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'"
+                     x-cloak>
+                    <span class="text-accent text-sm font-bold tracking-widest uppercase mb-2">03 / CREATION</span>
+                    <h3 class="font-serif text-3xl md:text-5xl font-bold mb-4">Locked & Ready</h3>
+                    <p class="text-gray-400 text-lg leading-relaxed max-w-md">
+                        Fully connected and calibrated. Ready to tell your story under any light, in any condition.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Camera & Lens Assembly (Right) -->
+            <div class="relative flex items-center justify-center h-[40vh] md:h-[70vh] order-1 md:order-2">
+                <!-- Camera Glow effect in background -->
+                <div class="absolute w-60 h-60 md:w-80 md:h-80 rounded-full bg-accent/25 blur-3xl transition-transform duration-500"
+                     :style="'transform: scale(' + (0.8 + progress * 0.4) + ')'"></div>
+                
+                <!-- Assembly Layer Container -->
+                <div class="relative w-[280px] h-[280px] md:w-[480px] md:h-[480px] flex items-center justify-center">
+                    <!-- Layer 1: Camera Body (Static/Base) -->
+                    <img src="{{ asset('images/camera_body.png') }}" 
+                         alt="Camera Body" 
+                         class="absolute w-[200px] md:w-[380px] h-auto z-10 drop-shadow-[0_15px_30px_rgba(0,0,0,0.8)] filter brightness-95"
+                         :style="'transform: translate3d(0, 0, 0) scale(' + (0.9 + progress * 0.1) + ')'">
+                         
+                    <!-- Layer 2: Connecting Lens (Animated) -->
+                    <img src="{{ asset('images/camera_lens.png') }}" 
+                         alt="Camera Lens" 
+                         class="absolute w-[150px] md:w-[280px] h-auto z-20 drop-shadow-[0_25px_50px_rgba(0,0,0,0.9)]"
+                         :style="'transform: translate3d(0, 0, 0) scale(' + (2.2 - progress * 1.2) + ') rotate(' + ((1 - progress) * 60) + 'deg); opacity: ' + (0.2 + progress * 0.8) + ';'"
+                         :class="progress === 1 ? 'filter drop-shadow-[0_0_15px_rgba(212,175,55,0.3)]' : ''">
+                </div>
+            </div>
+        </div>
+        
+        <!-- Subtle Scroll Progress Bar at the bottom of Section -->
+        <div class="absolute bottom-0 left-0 h-1 bg-accent transition-all duration-100" :style="`width: ${progress * 100}%`"></div>
+    </div>
+</section>
+
 <!-- Services Section with Mini Galleries -->
 <section class="py-20 bg-gray-50">
     <div class="container mx-auto px-4 md:px-8">

@@ -20,7 +20,7 @@ class WebsiteSettingResource extends Resource
 
     protected static ?string $model = WebsiteSetting::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+    protected static ?string $navigationIcon = 'heroicon-o-cog-6-tooth';
 
     public static function form(Form $form): Form
     {

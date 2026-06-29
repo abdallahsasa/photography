@@ -10,6 +10,8 @@ use App\Models\Testimonial;
 use App\Models\HeroSlider;
 use App\Models\Faq;
 use App\Models\WebsiteSetting;
+use App\Models\User;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
 
 class DatabaseSeeder extends Seeder
@@ -28,6 +30,7 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         // Clean up tables first
+        User::query()->delete();
         ServicePackage::query()->delete();
         GalleryItem::query()->delete();
         Testimonial::query()->delete();
@@ -35,6 +38,13 @@ class DatabaseSeeder extends Seeder
         Service::query()->delete();
         WebsiteSetting::query()->delete();
         HeroSlider::query()->delete();
+
+        // Seed Admin User
+        User::create([
+            'name' => 'Admin Alaa Sasa',
+            'email' => 'Alaa.sasa1@gmail.com',
+            'password' => Hash::make('password'),
+        ]);
 
         // Settings
         WebsiteSetting::create([
