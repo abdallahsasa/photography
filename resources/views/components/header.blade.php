@@ -2,9 +2,9 @@
     x-data="{ mobileMenuOpen: false }">
     <div class="container mx-auto px-4 md:px-8 flex items-center justify-between">
         <!-- Logo -->
-        <a href="{{ route('home') }}" class="flex items-center space-x-2 rtl:space-x-reverse z-50">
+        <a href="{{ route('home') }}" class="flex items-center gap-2 z-50">
             @if(file_exists(public_path('images/logo.png')))
-                <img src="{{ asset('images/logo.png') }}" alt="Logo" class="h-10 md:h-12 w-auto transition-transform hover:scale-105 duration-300">
+                <img src="{{ asset('images/logo.png') }}" alt="Logo" class="h-16 md:h-20 lg:h-24 w-auto object-contain transition-transform hover:scale-105 duration-300">
             @else
                 <span class="font-serif text-2xl font-bold tracking-widest uppercase text-primary">
                     {{ \App\Models\WebsiteSetting::first()->site_name ?? config('app.name') }}
@@ -13,8 +13,7 @@
         </a>
 
         <!-- Desktop Navigation -->
-        <nav
-            class="hidden md:flex items-center space-x-6 rtl:space-x-reverse font-medium text-sm tracking-wide text-secondary">
+        <nav class="hidden md:flex items-center gap-5 lg:gap-8 font-medium text-sm lg:text-base tracking-wide text-secondary">
             <a href="{{ route('home') }}" class="hover:text-accent transition-colors">{{ __('messages.home') }}</a>
             <a href="{{ route('services.index') }}"
                 class="hover:text-accent transition-colors">{{ __('messages.services') }}</a>
@@ -60,7 +59,7 @@
             <!-- Language Switcher -->
             <div class="relative group">
                 <button
-                    class="flex items-center space-x-1 rtl:space-x-reverse hover:text-accent transition-colors focus:outline-none">
+                    class="flex items-center gap-1 hover:text-accent transition-colors focus:outline-none">
                     <span>{{ strtoupper(app()->getLocale()) }}</span>
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
@@ -129,4 +128,4 @@
     </div>
 </header>
 <!-- Spacer to prevent content from hiding under fixed header -->
-<div class="h-16 md:h-20"></div>
+<div class="h-24 md:h-28 lg:h-32"></div>
