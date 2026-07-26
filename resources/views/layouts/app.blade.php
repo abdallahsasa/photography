@@ -5,13 +5,44 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>@yield('title', config('app.name', 'Photography Portfolio'))</title>
-    <meta name="description" content="@yield('meta_description', 'Professional Photography Services')">
+    @php
+        $settings = \App\Models\WebsiteSetting::first();
+        $siteName = $settings->site_name ?? config('app.name', 'Photography Portfolio');
+        $defaultTitle = $settings->default_seo_title ?? $siteName;
+        $defaultDesc = $settings->default_seo_description ?? 'Professional Photography Services';
+    @endphp
+
+    <title>@yield('title', $defaultTitle)</title>
     
-    <!-- Open Graph -->
-    <meta property="og:title" content="@yield('title', config('app.name', 'Photography Portfolio'))">
-    <meta property="og:description" content="@yield('meta_description', '')">
+    <!-- Primary Meta Tags -->
+    <meta name="title" content="@yield('title', $defaultTitle)">
+    <meta name="description" content="@yield('meta_description', $defaultDesc)">
+    <meta name="keywords" content="@yield('meta_keywords', 'photography, professional photography, photos, gallery, services')">
+    <meta name="author" content="{{ $siteName }}">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="canonical" href="{{ url()->current() }}">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ url()->current() }}">
+    <meta property="og:title" content="@yield('title', $defaultTitle)">
+    <meta property="og:description" content="@yield('meta_description', $defaultDesc)">
     <meta property="og:image" content="@yield('meta_image', asset('images/default-og.jpg'))">
+    <meta property="og:site_name" content="{{ $siteName }}">
+    <meta property="og:locale" content="{{ str_replace('_', '-', app()->getLocale()) }}">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="{{ url()->current() }}">
+    <meta property="twitter:title" content="@yield('title', $defaultTitle)">
+    <meta property="twitter:description" content="@yield('meta_description', $defaultDesc)">
+    <meta property="twitter:image" content="@yield('meta_image', asset('images/default-og.jpg'))">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('favicon.png') }}">
     
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.bunny.net">
