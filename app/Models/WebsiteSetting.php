@@ -23,6 +23,11 @@ class WebsiteSetting extends Model implements HasMedia
         'tiktok_link',
         'default_seo_title',
         'default_seo_description',
+        'is_coming_soon',
+    ];
+
+    protected $casts = [
+        'is_coming_soon' => 'boolean',
     ];
 
     public $translatable = [

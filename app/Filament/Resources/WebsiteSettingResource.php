@@ -41,6 +41,10 @@ class WebsiteSettingResource extends Resource
                             ->maxLength(50),
                         Forms\Components\Textarea::make('address')
                             ->maxLength(500),
+                        Forms\Components\Toggle::make('is_coming_soon')
+                            ->label('Enable Coming Soon Mode')
+                            ->helperText('When enabled, regular visitors will see a Coming Soon page.')
+                            ->default(false),
                     ])->columnSpan(2),
 
                 Forms\Components\Group::make()
