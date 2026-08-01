@@ -6,6 +6,12 @@
     body {
         @apply antialiased text-gray-800 bg-white;
     }
+
+    html[dir="rtl"] body,
+    html[dir="rtl"] .font-sans,
+    html[dir="rtl"] .font-serif {
+        font-family: 'Cairo', sans-serif !important;
+    }
 }
 
 @layer utilities {

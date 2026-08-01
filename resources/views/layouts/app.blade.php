@@ -46,7 +46,7 @@
     
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=inter:300,400,500,600,700|playfair-display:400,600,700" rel="stylesheet" />
+    <link href="https://fonts.bunny.net/css?family=cairo:300,400,500,600,700|inter:300,400,500,600,700|playfair-display:400,600,700" rel="stylesheet" />
 
     <!-- Scripts and Styles -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
