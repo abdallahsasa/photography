@@ -163,7 +163,7 @@
                         <p class="text-gray-600 mb-4 line-clamp-2">{{ $service->short_description }}</p>
                         <div class="flex items-center justify-between border-t border-gray-100 pt-4 mt-4">
                             @if($service->starting_price)
-                                <span class="text-accent font-bold">{{ __('messages.starting_from') }} ${{ number_format($service->starting_price) }}</span>
+                                <span class="text-accent font-bold">{{ __('messages.starting_from') }} {{ number_format($service->starting_price) }} {{ __('messages.currency') }}</span>
                             @else
                                 <span></span>
                             @endif

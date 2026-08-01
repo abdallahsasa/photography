@@ -83,8 +83,8 @@
                                     <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-accent text-white px-3 py-1 rounded-full text-xs font-bold uppercase">{{ __('messages.popular') }}</span>
                                 @endif
                                 <h4 class="text-lg font-bold text-primary text-center">{{ $package->title }}</h4>
-                                <div class="text-center mt-2 mb-4">
-                                    <span class="text-3xl font-bold text-accent">${{ number_format($package->price) }}</span>
+                                <div>
+                                    <span class="text-3xl font-bold text-accent">{{ number_format($package->price) }} {{ __('messages.currency') }}</span>
                                 </div>
                                 
                                 <ul class="space-y-3 mb-6 text-sm text-gray-600">
@@ -102,48 +102,24 @@
                                             <li class="flex items-start space-x-2 rtl:space-x-reverse"><svg class="w-5 h-5 text-green-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg><span>{{ $feature }}</span></li>
                                         @endforeach
                                     @endif
-                                </ul>
+                                @php
+                                    $whatsappNumber = preg_replace('/[^0-9]/', '', \App\Models\WebsiteSetting::first()->whatsapp_number ?? '');
+                                    $message = app()->getLocale() == 'ar' 
+                                        ? "مرحباً، أرغب بحجز باقة: {$package->title} - {$service->title}" 
+                                        : "Hello, I would like to book the package: {$package->title} - {$service->title}";
+                                    $whatsappUrl = $whatsappNumber ? "https://wa.me/{$whatsappNumber}?text=" . urlencode($message) : '#';
+                                @endphp
+                                <a href="{{ $whatsappUrl }}" target="_blank" class="block w-full py-3 px-4 bg-[#25D366] text-white text-center rounded-lg font-medium hover:bg-green-600 transition-colors mt-4 flex items-center justify-center gap-2">
+                                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.513 2.262 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.6.95 2.51 1.411 4.29 1.412 5.51-.001 9.99-4.48 9.993-9.99.002-2.67-1.037-5.18-2.92-7.065C16.03 1.626 13.52 1.002 10.9 1c-5.51.001-9.99 4.48-9.993 9.99-.001 2.015.528 3.99 1.538 5.748l-.997 3.646 3.738-.98z"/></svg>
+                                    {{ __('messages.book_package') }}
+                                </a>
                             </div>
                         @endforeach
                     </div>
                 </div>
             @endif
 
-            <!-- Contact Form -->
-            <div class="bg-primary text-white rounded-xl p-8 shadow-xl">
-                <h3 class="text-2xl font-serif font-bold mb-2">{{ __('messages.book_this_service') }}</h3>
-                <p class="text-sm text-gray-300 mb-6">{{ __('messages.fill_form_to_book') }}</p>
-                
-                @if(session('success'))
-                    <div class="bg-green-500/20 border border-green-500 text-green-100 p-4 rounded-lg mb-6">
-                        {{ session('success') }}
-                    </div>
-                @endif
 
-                <form action="{{ route('contact.submit') }}" method="POST" class="space-y-4">
-                    @csrf
-                    <input type="hidden" name="service_id" value="{{ $service->id }}">
-                    
-                    <div>
-                        <input type="text" name="name" required placeholder="{{ __('messages.your_name') }}" class="w-full bg-white/10 border border-white/20 rounded-md px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-accent">
-                    </div>
-                    <div>
-                        <input type="email" name="email" required placeholder="{{ __('messages.your_email') }}" class="w-full bg-white/10 border border-white/20 rounded-md px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-accent">
-                    </div>
-                    <div>
-                        <input type="text" name="phone" placeholder="{{ __('messages.your_phone') }}" class="w-full bg-white/10 border border-white/20 rounded-md px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-accent">
-                    </div>
-                    <div>
-                        <input type="date" name="event_date" class="w-full bg-white/10 border border-white/20 rounded-md px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-accent [color-scheme:dark]">
-                    </div>
-                    <div>
-                        <textarea name="message" rows="4" required placeholder="{{ __('messages.your_message') }}" class="w-full bg-white/10 border border-white/20 rounded-md px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-accent"></textarea>
-                    </div>
-                    <button type="submit" class="w-full bg-accent text-white font-bold py-3 rounded-md hover:bg-white hover:text-primary transition-colors duration-300 uppercase tracking-widest">
-                        {{ __('messages.send_request') }}
-                    </button>
-                </form>
-            </div>
         </div>
     </div>
 </div>

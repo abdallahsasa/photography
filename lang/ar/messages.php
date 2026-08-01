@@ -13,6 +13,7 @@ return [
     'view_prices' => 'عرض الأسعار',
     'our_services' => 'خدماتنا',
     'starting_from' => 'تبدأ من',
+    'currency' => 'ل.س',
     'view_details' => 'عرض التفاصيل',
     'view_all_services' => 'عرض جميع الخدمات',
     

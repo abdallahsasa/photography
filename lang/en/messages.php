@@ -13,6 +13,7 @@ return [
     'view_prices' => 'View Prices',
     'our_services' => 'Our Services',
     'starting_from' => 'Starting from',
+    'currency' => 'SYP',
     'view_details' => 'View Details',
     'view_all_services' => 'View All Services',
     

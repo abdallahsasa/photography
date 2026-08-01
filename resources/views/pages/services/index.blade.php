@@ -37,7 +37,7 @@
                             @if($service->starting_price)
                                 <div class="flex flex-col">
                                     <span class="text-xs text-gray-500 uppercase tracking-wider">{{ __('messages.starting_from') }}</span>
-                                    <span class="text-xl text-accent font-bold">${{ number_format($service->starting_price) }}</span>
+                                    <span class="text-xl text-accent font-bold">{{ number_format($service->starting_price) }} {{ __('messages.currency') }}</span>
                                 </div>
                             @else
                                 <span></span>

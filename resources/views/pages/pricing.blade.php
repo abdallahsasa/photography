@@ -26,8 +26,8 @@
                                 
                                 <div class="text-center border-b border-gray-100 pb-6 mb-6">
                                     <h3 class="text-2xl font-bold text-primary mb-2">{{ $package->title }}</h3>
-                                    <div class="mt-4 flex justify-center items-baseline">
-                                        <span class="text-4xl font-bold text-accent">${{ number_format($package->price) }}</span>
+                                    <div class="mb-4">
+                                        <span class="text-4xl font-bold text-accent">{{ number_format($package->price) }} {{ __('messages.currency') }}</span>
                                     </div>
                                 </div>
                                 
@@ -60,7 +60,15 @@
                                     @endif
                                 </ul>
                                 
-                                <a href="{{ route('services.show', $service->slug) }}" class="block w-full py-3 px-4 bg-primary text-white text-center rounded-lg font-medium hover:bg-accent transition-colors mt-auto">
+                                @php
+                                    $whatsappNumber = preg_replace('/[^0-9]/', '', \App\Models\WebsiteSetting::first()->whatsapp_number ?? '');
+                                    $message = app()->getLocale() == 'ar' 
+                                        ? "مرحباً، أرغب بحجز باقة: {$package->title} - {$service->title}" 
+                                        : "Hello, I would like to book the package: {$package->title} - {$service->title}";
+                                    $whatsappUrl = $whatsappNumber ? "https://wa.me/{$whatsappNumber}?text=" . urlencode($message) : '#';
+                                @endphp
+                                <a href="{{ $whatsappUrl }}" target="_blank" class="block w-full py-3 px-4 bg-[#25D366] text-white text-center rounded-lg font-medium hover:bg-green-600 transition-colors mt-auto flex items-center justify-center gap-2">
+                                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.513 2.262 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.6.95 2.51 1.411 4.29 1.412 5.51-.001 9.99-4.48 9.993-9.99.002-2.67-1.037-5.18-2.92-7.065C16.03 1.626 13.52 1.002 10.9 1c-5.51.001-9.99 4.48-9.993 9.99-.001 2.015.528 3.99 1.538 5.748l-.997 3.646 3.738-.98z"/></svg>
                                     {{ __('messages.book_package') }}
                                 </a>
                             </div>
