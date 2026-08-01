@@ -5,7 +5,7 @@
 
 @section('content')
 <!-- Service Hero -->
-<div class="bg-primary text-white py-24 relative overflow-hidden">
+<div class="bg-primary text-white pt-[7em] pb-24 relative overflow-hidden">
     <div class="absolute inset-0 opacity-20">
         @if($media = $service->getFirstMedia('services_gallery'))
             <img src="{{ $media->getUrl() }}" class="w-full h-full object-cover blur-sm">

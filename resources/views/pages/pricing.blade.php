@@ -3,7 +3,7 @@
 @section('title', __('messages.pricing') . ' - ' . (\App\Models\WebsiteSetting::first()->site_name ?? config('app.name')))
 
 @section('content')
-<div class="bg-gray-50 py-20 min-h-screen">
+<div class="bg-gray-50 pt-[7em] pb-20 min-h-screen">
     <div class="container mx-auto px-4 md:px-8">
         <div class="text-center mb-16">
             <h1 class="font-serif text-4xl md:text-5xl font-bold text-primary mb-4">{{ __('messages.investment') }}</h1>

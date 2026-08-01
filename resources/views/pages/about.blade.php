@@ -3,7 +3,7 @@
 @section('title', __('messages.about') . ' - ' . (\App\Models\WebsiteSetting::first()->site_name ?? config('app.name')))
 
 @section('content')
-<div class="bg-white py-20 min-h-screen">
+<div class="bg-white pt-[7em] pb-20 min-h-screen">
     <div class="container mx-auto px-4 md:px-8">
         <div class="flex flex-col lg:flex-row items-center lg:items-start gap-16">
             <!-- Left: Image (Placeholder or logo for now) -->
