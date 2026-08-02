@@ -1,4 +1,4 @@
-<header class="fixed w-full top-0 z-50 transition-all duration-300 bg-white shadow-sm py-3"
+<header class="fixed w-full top-0 z-50 transition-all duration-300 bg-dark/90 backdrop-blur-lg border-b border-white/5 py-3"
     x-data="{ mobileMenuOpen: false }">
     <div class="container mx-auto px-4 md:px-8 flex items-center justify-between">
         <!-- Logo -->
@@ -13,7 +13,7 @@
         </a>
 
         <!-- Desktop Navigation -->
-        <nav class="hidden lg:flex items-center gap-4 xl:gap-6 font-medium text-sm xl:text-base tracking-wide text-secondary">
+        <nav class="hidden lg:flex items-center gap-4 xl:gap-6 font-medium text-sm xl:text-base tracking-wide text-gray-400">
             <a href="{{ route('home') }}" class="hover:text-accent transition-colors whitespace-nowrap">{{ __('messages.home') }}</a>
             <a href="{{ route('services.index') }}"
                 class="hover:text-accent transition-colors whitespace-nowrap">{{ __('messages.services') }}</a>
@@ -25,7 +25,7 @@
             <a href="{{ route('contact') }}"
                 class="hover:text-accent transition-colors whitespace-nowrap">{{ __('messages.contact') }}</a>
 
-            <span class="h-5 w-[1px] bg-gray-200"></span>
+            <span class="h-5 w-[1px] bg-white/10"></span>
 
             <!-- Social Icons Inline -->
             <div class="flex items-center gap-3">
@@ -52,23 +52,23 @@
                 @endif
             </div>
 
-            <span class="h-5 w-[1px] bg-gray-200"></span>
+            <span class="h-5 w-[1px] bg-white/10"></span>
 
             <!-- Language Switcher -->
             <div class="relative group">
                 <button
-                    class="flex items-center gap-1 hover:text-accent transition-colors focus:outline-none">
+                    class="flex items-center gap-1 hover:text-accent transition-colors focus:outline-none text-gray-400">
                     <span>{{ strtoupper(app()->getLocale()) }}</span>
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                     </svg>
                 </button>
                 <div
-                    class="absolute top-full right-0 mt-2 w-32 bg-white border border-gray-100 shadow-xl rounded-md overflow-hidden opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 text-secondary">
+                    class="absolute top-full right-0 mt-2 w-32 bg-card border border-white/10 shadow-xl rounded-md overflow-hidden opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 text-gray-400">
                     @foreach(LaravelLocalization::getSupportedLocales() as $localeCode => $properties)
                         <a rel="alternate" hreflang="{{ $localeCode }}"
                             href="{{ LaravelLocalization::getLocalizedURL($localeCode, null, [], true) }}"
-                            class="block px-4 py-2 text-sm hover:bg-gray-50 hover:text-accent">
+                            class="block px-4 py-2 text-sm hover:bg-white/5 hover:text-accent">
                             {{ $properties['native'] }}
                         </a>
                     @endforeach
@@ -77,7 +77,7 @@
 
             <!-- CTA -->
             <a href="{{ route('contact') }}"
-                class="px-6 py-2 rounded-full font-bold transition-all duration-300 text-center bg-primary text-white hover:bg-accent whitespace-nowrap">
+                class="px-6 py-2 rounded-full font-bold transition-all duration-300 text-center bg-accent text-dark hover:bg-primary hover:text-dark whitespace-nowrap">
                 {{ __('messages.book_now') }}
             </a>
         </nav>
@@ -95,7 +95,7 @@
 
         <!-- Mobile Navigation -->
         <div x-show="mobileMenuOpen" x-cloak
-            class="fixed inset-0 bg-white z-40 flex flex-col justify-center items-center space-y-6 text-xl text-secondary"
+            class="fixed inset-0 bg-dark z-40 flex flex-col justify-center items-center space-y-6 text-xl text-gray-300"
             x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-4"
             x-transition:enter-end="opacity-100 translate-y-0" x-transition:leave="transition ease-in duration-200"
             x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 translate-y-4">
@@ -117,7 +117,7 @@
                 @foreach(LaravelLocalization::getSupportedLocales() as $localeCode => $properties)
                     <a rel="alternate" hreflang="{{ $localeCode }}"
                         href="{{ LaravelLocalization::getLocalizedURL($localeCode, null, [], true) }}"
-                        class="text-sm border border-gray-200 px-3 py-1 rounded-full hover:border-accent hover:text-accent {{ app()->getLocale() === $localeCode ? 'bg-primary text-white border-primary' : 'text-gray-600' }}">
+                        class="text-sm border border-white/10 px-3 py-1 rounded-full hover:border-accent hover:text-accent {{ app()->getLocale() === $localeCode ? 'bg-accent text-dark border-accent' : 'text-gray-400' }}">
                         {{ strtoupper($localeCode) }}
                     </a>
                 @endforeach

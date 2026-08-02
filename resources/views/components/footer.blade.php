@@ -1,9 +1,9 @@
-<footer class="bg-primary text-gray-300 py-12 mt-20">
+<footer class="bg-surface border-t border-white/5 text-gray-400 py-12 mt-20">
     <div class="container mx-auto px-4 md:px-8">
         <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
             <!-- Brand & About -->
             <div class="col-span-1 md:col-span-1 text-center md:text-start md:rtl:text-end">
-                <h3 class="font-serif text-2xl font-bold text-white tracking-widest uppercase mb-4">
+                <h3 class="font-serif text-2xl font-bold text-primary tracking-widest uppercase mb-4">
                     {{ \App\Models\WebsiteSetting::first()->site_name ?? config('app.name') }}
                 </h3>
                 <p class="text-sm leading-relaxed mb-6">
@@ -25,7 +25,7 @@
 
             <!-- Quick Links -->
             <div class="col-span-1 text-center md:text-start md:rtl:text-end">
-                <h4 class="text-white font-semibold mb-4 tracking-wide uppercase">{{ __('messages.quick_links') }}</h4>
+                <h4 class="text-primary font-semibold mb-4 tracking-wide uppercase">{{ __('messages.quick_links') }}</h4>
                 <ul class="space-y-2 text-sm">
                     <li><a href="{{ route('home') }}" class="hover:text-accent transition-colors">{{ __('messages.home') }}</a></li>
                     <li><a href="{{ route('services.index') }}" class="hover:text-accent transition-colors">{{ __('messages.services') }}</a></li>
@@ -37,7 +37,7 @@
 
             <!-- Services -->
             <div class="col-span-1 text-center md:text-start md:rtl:text-end">
-                <h4 class="text-white font-semibold mb-4 tracking-wide uppercase">{{ __('messages.services') }}</h4>
+                <h4 class="text-primary font-semibold mb-4 tracking-wide uppercase">{{ __('messages.services') }}</h4>
                 <ul class="space-y-2 text-sm">
                     @foreach(\App\Models\Service::where('is_active', true)->take(5)->get() as $service)
                         <li><a href="{{ route('services.show', $service->slug) }}" class="hover:text-accent transition-colors">{{ $service->title }}</a></li>
@@ -47,7 +47,7 @@
 
             <!-- Contact -->
             <div class="col-span-1 text-center md:text-start md:rtl:text-end">
-                <h4 class="text-white font-semibold mb-4 tracking-wide uppercase">{{ __('messages.contact') }}</h4>
+                <h4 class="text-primary font-semibold mb-4 tracking-wide uppercase">{{ __('messages.contact') }}</h4>
                 <ul class="space-y-3 text-sm">
                     @if($settings?->phone)
                         <li class="flex items-center justify-center md:justify-start md:rtl:justify-end space-x-2 rtl:space-x-reverse">
@@ -71,7 +71,7 @@
             </div>
         </div>
         
-        <div class="border-t border-gray-800 mt-12 pt-8 text-center text-xs text-gray-500">
+        <div class="border-t border-white/5 mt-12 pt-8 text-center text-xs text-gray-600">
             &copy; {{ date('Y') }} {{ \App\Models\WebsiteSetting::first()->site_name ?? config('app.name') }}. {{ __('messages.all_rights_reserved') }}.
         </div>
     </div>

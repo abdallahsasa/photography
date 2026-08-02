@@ -3,12 +3,12 @@
 @section('title', __('messages.contact') . ' - ' . (\App\Models\WebsiteSetting::first()->site_name ?? config('app.name')))
 
 @section('content')
-<div class="bg-gray-50 pt-[7em] pb-20 min-h-screen">
+<div class="bg-dark pt-[7em] pb-20 min-h-screen">
     <div class="container mx-auto px-4 md:px-8">
         <div class="text-center mb-16">
             <h1 class="font-serif text-4xl md:text-5xl font-bold text-primary mb-4">{{ __('messages.contact_us') }}</h1>
             <div class="w-24 h-1 bg-accent mx-auto mb-8"></div>
-            <p class="text-gray-600 max-w-2xl mx-auto">{{ __('messages.contact_description') }}</p>
+            <p class="text-gray-500 max-w-2xl mx-auto">{{ __('messages.contact_description') }}</p>
         </div>
 
         <div class="flex flex-col lg:flex-row gap-12 max-w-6xl mx-auto">
@@ -16,7 +16,7 @@
             <div class="w-full lg:w-1/3 space-y-8">
                 @php $settings = \App\Models\WebsiteSetting::first(); @endphp
                 
-                <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
+                <div class="bg-card p-8 rounded-2xl shadow-lg border border-white/5">
                     <h3 class="text-2xl font-bold text-primary mb-8">{{ __('messages.get_in_touch') }}</h3>
                     
                     <ul class="space-y-6">
@@ -27,7 +27,7 @@
                             </div>
                             <div>
                                 <h4 class="font-bold text-primary mb-1">{{ __('messages.phone') }}</h4>
-                                <p class="text-gray-600" dir="ltr">{{ $settings->phone }}</p>
+                                <p class="text-gray-400" dir="ltr">{{ $settings->phone }}</p>
                             </div>
                         </li>
                         @endif
@@ -39,7 +39,7 @@
                             </div>
                             <div>
                                 <h4 class="font-bold text-primary mb-1">WhatsApp</h4>
-                                <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $settings->whatsapp_number) }}" target="_blank" class="text-gray-600 hover:text-accent transition-colors" dir="ltr">{{ $settings->whatsapp_number }}</a>
+                                <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $settings->whatsapp_number) }}" target="_blank" class="text-gray-400 hover:text-accent transition-colors" dir="ltr">{{ $settings->whatsapp_number }}</a>
                             </div>
                         </li>
                         @endif
@@ -51,7 +51,7 @@
                             </div>
                             <div>
                                 <h4 class="font-bold text-primary mb-1">{{ __('messages.email') }}</h4>
-                                <a href="mailto:{{ $settings->email }}" class="text-gray-600 hover:text-accent transition-colors">{{ $settings->email }}</a>
+                                <a href="mailto:{{ $settings->email }}" class="text-gray-400 hover:text-accent transition-colors">{{ $settings->email }}</a>
                             </div>
                         </li>
                         @endif
@@ -63,7 +63,7 @@
                             </div>
                             <div>
                                 <h4 class="font-bold text-primary mb-1">{{ __('messages.address') }}</h4>
-                                <p class="text-gray-600">{{ $settings->address }}</p>
+                                <p class="text-gray-400">{{ $settings->address }}</p>
                             </div>
                         </li>
                         @endif
@@ -73,11 +73,11 @@
 
             <!-- Contact Form -->
             <div class="w-full lg:w-2/3">
-                <div class="bg-white p-8 md:p-12 rounded-2xl shadow-lg border border-gray-100">
+                <div class="bg-card p-8 md:p-12 rounded-2xl shadow-lg border border-white/5">
                     <h3 class="text-3xl font-serif font-bold text-primary mb-8">{{ __('messages.send_us_a_message') }}</h3>
                     
                     @if(session('success'))
-                        <div class="bg-green-50 border-l-4 border-green-500 text-green-700 p-4 mb-8 rounded" role="alert">
+                        <div class="bg-green-900/30 border-l-4 border-green-500 text-green-400 p-4 mb-8 rounded" role="alert">
                             <p class="font-bold">Success</p>
                             <p>{{ session('success') }}</p>
                         </div>
@@ -87,23 +87,23 @@
                         @csrf
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div>
-                                <label class="block text-sm font-medium text-gray-700 mb-2">{{ __('messages.your_name') }} *</label>
-                                <input type="text" name="name" required class="w-full border-gray-300 rounded-lg shadow-sm focus:border-accent focus:ring focus:ring-accent/20 px-4 py-3 bg-gray-50">
+                                <label class="block text-sm font-medium text-gray-400 mb-2">{{ __('messages.your_name') }} *</label>
+                                <input type="text" name="name" required class="w-full border-white/10 rounded-lg shadow-sm focus:border-accent focus:ring focus:ring-accent/20 px-4 py-3 bg-surface text-primary border">
                             </div>
                             <div>
-                                <label class="block text-sm font-medium text-gray-700 mb-2">{{ __('messages.your_email') }} *</label>
-                                <input type="email" name="email" required class="w-full border-gray-300 rounded-lg shadow-sm focus:border-accent focus:ring focus:ring-accent/20 px-4 py-3 bg-gray-50">
+                                <label class="block text-sm font-medium text-gray-400 mb-2">{{ __('messages.your_email') }} *</label>
+                                <input type="email" name="email" required class="w-full border-white/10 rounded-lg shadow-sm focus:border-accent focus:ring focus:ring-accent/20 px-4 py-3 bg-surface text-primary border">
                             </div>
                         </div>
 
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div>
-                                <label class="block text-sm font-medium text-gray-700 mb-2">{{ __('messages.your_phone') }}</label>
-                                <input type="text" name="phone" class="w-full border-gray-300 rounded-lg shadow-sm focus:border-accent focus:ring focus:ring-accent/20 px-4 py-3 bg-gray-50">
+                                <label class="block text-sm font-medium text-gray-400 mb-2">{{ __('messages.your_phone') }}</label>
+                                <input type="text" name="phone" class="w-full border-white/10 rounded-lg shadow-sm focus:border-accent focus:ring focus:ring-accent/20 px-4 py-3 bg-surface text-primary border">
                             </div>
                             <div>
-                                <label class="block text-sm font-medium text-gray-700 mb-2">{{ __('messages.interested_service') }}</label>
-                                <select name="service_id" class="w-full border-gray-300 rounded-lg shadow-sm focus:border-accent focus:ring focus:ring-accent/20 px-4 py-3 bg-gray-50">
+                                <label class="block text-sm font-medium text-gray-400 mb-2">{{ __('messages.interested_service') }}</label>
+                                <select name="service_id" class="w-full border-white/10 rounded-lg shadow-sm focus:border-accent focus:ring focus:ring-accent/20 px-4 py-3 bg-surface text-primary border">
                                     <option value="">-- {{ __('messages.select_service') }} --</option>
                                     @foreach(\App\Models\Service::where('is_active', true)->get() as $service)
                                         <option value="{{ $service->id }}">{{ $service->title }}</option>
@@ -113,16 +113,16 @@
                         </div>
 
                         <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-2">{{ __('messages.event_date') }}</label>
-                            <input type="date" name="event_date" class="w-full border-gray-300 rounded-lg shadow-sm focus:border-accent focus:ring focus:ring-accent/20 px-4 py-3 bg-gray-50">
+                            <label class="block text-sm font-medium text-gray-400 mb-2">{{ __('messages.event_date') }}</label>
+                            <input type="date" name="event_date" class="w-full border-white/10 rounded-lg shadow-sm focus:border-accent focus:ring focus:ring-accent/20 px-4 py-3 bg-surface text-primary border">
                         </div>
 
                         <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-2">{{ __('messages.your_message') }} *</label>
-                            <textarea name="message" rows="5" required class="w-full border-gray-300 rounded-lg shadow-sm focus:border-accent focus:ring focus:ring-accent/20 px-4 py-3 bg-gray-50"></textarea>
+                            <label class="block text-sm font-medium text-gray-400 mb-2">{{ __('messages.your_message') }} *</label>
+                            <textarea name="message" rows="5" required class="w-full border-white/10 rounded-lg shadow-sm focus:border-accent focus:ring focus:ring-accent/20 px-4 py-3 bg-surface text-primary border"></textarea>
                         </div>
 
-                        <button type="submit" class="w-full bg-primary text-white font-bold py-4 rounded-lg hover:bg-accent transition-colors duration-300 text-lg uppercase tracking-widest shadow-lg">
+                        <button type="submit" class="w-full bg-accent text-dark font-bold py-4 rounded-lg hover:bg-primary transition-colors duration-300 text-lg uppercase tracking-widest shadow-lg">
                             {{ __('messages.send_message') }}
                         </button>
                     </form>

@@ -16,9 +16,12 @@ export default {
                 serif: ['Playfair Display', ...defaultTheme.fontFamily.serif],
             },
             colors: {
-                primary: '#111111',
-                secondary: '#222222',
-                accent: '#D4AF37', // Gold accent for luxury feel
+                primary: '#f5f5f5',
+                secondary: '#a3a3a3',
+                accent: '#D4AF37',
+                dark: '#0a0a0a',
+                surface: '#141414',
+                card: '#171717',
             }
         },
     },

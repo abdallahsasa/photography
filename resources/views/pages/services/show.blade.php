@@ -5,15 +5,15 @@
 
 @section('content')
 <!-- Service Hero -->
-<div class="bg-primary text-white pt-[7em] pb-24 relative overflow-hidden">
+<div class="bg-surface text-white pt-[7em] pb-24 relative overflow-hidden">
     <div class="absolute inset-0 opacity-20">
         @if($media = $service->getFirstMedia('services_gallery'))
             <img src="{{ $media->getUrl() }}" class="w-full h-full object-cover blur-sm">
         @endif
     </div>
     <div class="container mx-auto px-4 md:px-8 relative z-10 text-center">
-        <h1 class="font-serif text-4xl md:text-6xl font-bold mb-6">{{ $service->title }}</h1>
-        <p class="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto">{{ $service->short_description }}</p>
+        <h1 class="font-serif text-4xl md:text-6xl font-bold mb-6 text-primary">{{ $service->title }}</h1>
+        <p class="text-xl md:text-2xl text-gray-400 max-w-3xl mx-auto">{{ $service->short_description }}</p>
     </div>
 </div>
 
@@ -25,7 +25,7 @@
             
             <!-- Gallery -->
             <div x-data x-init="let lightbox = new PhotoSwipeLightbox({ gallery: '#service-gallery', children: 'a', pswpModule: () => import('photoswipe') }); lightbox.init();">
-                <h2 class="text-2xl font-bold text-primary mb-6 border-b pb-2">{{ __('messages.gallery') }}</h2>
+                <h2 class="text-2xl font-bold text-primary mb-6 border-b border-white/10 pb-2">{{ __('messages.gallery') }}</h2>
                 <div id="service-gallery" class="grid grid-cols-2 md:grid-cols-3 gap-4">
                     @foreach($service->getMedia('services_gallery') as $media)
                         <a href="{{ $media->getUrl() }}" 
@@ -40,8 +40,8 @@
 
             <!-- Description -->
             <div>
-                <h2 class="text-2xl font-bold text-primary mb-6 border-b pb-2">{{ __('messages.description') }}</h2>
-                <div class="prose max-w-none text-gray-700 leading-relaxed">
+                <h2 class="text-2xl font-bold text-primary mb-6 border-b border-white/10 pb-2">{{ __('messages.description') }}</h2>
+                <div class="prose max-w-none text-gray-400 leading-relaxed">
                     {!! nl2br(e($service->description)) !!}
                 </div>
             </div>
@@ -49,16 +49,16 @@
             <!-- FAQs -->
             @if($service->faqs->count() > 0)
                 <div x-data="{ active: null }">
-                    <h2 class="text-2xl font-bold text-primary mb-6 border-b pb-2">{{ __('messages.faqs') }}</h2>
+                    <h2 class="text-2xl font-bold text-primary mb-6 border-b border-white/10 pb-2">{{ __('messages.faqs') }}</h2>
                     <div class="space-y-4">
                         @foreach($service->faqs as $index => $faq)
-                            <div class="border border-gray-200 rounded-lg overflow-hidden">
-                                <button @click="active = active === {{ $index }} ? null : {{ $index }}" class="w-full text-start px-6 py-4 bg-gray-50 hover:bg-gray-100 font-medium text-primary flex justify-between items-center transition-colors">
+                            <div class="border border-white/10 rounded-lg overflow-hidden">
+                                <button @click="active = active === {{ $index }} ? null : {{ $index }}" class="w-full text-start px-6 py-4 bg-card hover:bg-surface font-medium text-primary flex justify-between items-center transition-colors">
                                     <span>{{ $faq->question }}</span>
                                     <svg class="w-5 h-5 transform transition-transform duration-300" :class="{'rotate-180': active === {{ $index }}}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                                 </button>
                                 <div x-show="active === {{ $index }}" x-collapse x-cloak>
-                                    <div class="px-6 py-4 bg-white text-gray-600">
+                                    <div class="px-6 py-4 bg-surface text-gray-400">
                                         {{ $faq->answer }}
                                     </div>
                                 </div>
@@ -74,20 +74,20 @@
             
             <!-- Packages -->
             @if($service->packages->count() > 0)
-                <div class="bg-gray-50 rounded-xl p-6 shadow-md border border-gray-100">
+                <div class="bg-card rounded-xl p-6 shadow-md border border-white/5">
                     <h3 class="text-xl font-bold text-primary mb-6 text-center uppercase tracking-wider">{{ __('messages.pricing_packages') }}</h3>
                     <div class="space-y-6">
                         @foreach($service->packages as $package)
-                            <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100 {{ $package->is_featured ? 'ring-2 ring-accent relative' : '' }}">
+                            <div class="bg-surface p-6 rounded-lg shadow-sm border border-white/5 {{ $package->is_featured ? 'ring-2 ring-accent relative' : '' }}">
                                 @if($package->is_featured)
-                                    <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-accent text-white px-3 py-1 rounded-full text-xs font-bold uppercase">{{ __('messages.popular') }}</span>
+                                    <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-accent text-dark px-3 py-1 rounded-full text-xs font-bold uppercase">{{ __('messages.popular') }}</span>
                                 @endif
                                 <h4 class="text-lg font-bold text-primary text-center">{{ $package->title }}</h4>
                                 <div>
                                     <span class="text-3xl font-bold text-accent">{{ number_format($package->price) }} {{ __('messages.currency') }}</span>
                                 </div>
                                 
-                                <ul class="space-y-3 mb-6 text-sm text-gray-600">
+                                <ul class="space-y-3 mb-6 text-sm text-gray-400">
                                     @if($package->duration)
                                         <li class="flex items-start space-x-2 rtl:space-x-reverse"><svg class="w-5 h-5 text-accent shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><span>{{ $package->duration }}</span></li>
                                     @endif

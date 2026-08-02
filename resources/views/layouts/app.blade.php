@@ -20,7 +20,7 @@
     <meta name="keywords" content="@yield('meta_keywords', 'photography, professional photography, photos, gallery, services')">
     <meta name="author" content="{{ $siteName }}">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="theme-color" content="#0a0a0a">
     <link rel="canonical" href="{{ url()->current() }}">
 
     <!-- Open Graph / Facebook -->
@@ -51,7 +51,7 @@
     <!-- Scripts and Styles -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="font-sans antialiased text-secondary bg-white min-h-screen flex flex-col">
+<body class="font-sans antialiased text-secondary bg-dark min-h-screen flex flex-col">
 
     <x-header />
 

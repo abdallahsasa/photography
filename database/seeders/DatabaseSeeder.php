@@ -20,8 +20,8 @@ class DatabaseSeeder extends Seeder
     {
         try {
             $model->addMediaFromUrl($url)
-                  ->preservingOriginal()
-                  ->toMediaCollection($collection);
+                ->preservingOriginal()
+                ->toMediaCollection($collection);
         } catch (\Exception $e) {
             Log::warning("Failed to attach media from {$url} to collection {$collection}: " . $e->getMessage());
         }
@@ -50,7 +50,7 @@ class DatabaseSeeder extends Seeder
         WebsiteSetting::create([
             'site_name' => [
                 'en' => 'Alaa Sasa Photographer',
-                'ar' => 'المصور علاء ساسة',
+                'ar' => 'المصور الاء الساسة',
                 'tr' => 'Alaa Sasa Fotoğrafçılık'
             ],
             'phone' => '+963 988 824 129',

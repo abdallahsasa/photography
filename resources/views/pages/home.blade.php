@@ -13,28 +13,28 @@
                     @if($hero->hasMedia('hero_images'))
                         <img src="{{ $hero->getFirstMediaUrl('hero_images') }}" class="absolute inset-0 w-full h-full object-cover" alt="{{ $hero->title }}">
                     @else
-                        <div class="absolute inset-0 w-full h-full bg-gray-900"></div>
+                        <div class="absolute inset-0 w-full h-full bg-dark"></div>
                     @endif
-                    <div class="absolute inset-0 bg-black/40"></div>
+                    <div class="absolute inset-0 bg-black/50"></div>
                     <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-4">
                         <h1 class="font-serif text-4xl md:text-6xl text-white font-bold mb-4 drop-shadow-lg" data-swiper-parallax="-300">{{ $hero->title }}</h1>
                         @if($hero->subtitle)
-                            <p class="text-xl md:text-2xl text-gray-200 mb-8 drop-shadow-md" data-swiper-parallax="-200">{{ $hero->subtitle }}</p>
+                            <p class="text-xl md:text-2xl text-gray-300 mb-8 drop-shadow-md" data-swiper-parallax="-200">{{ $hero->subtitle }}</p>
                         @endif
                         @if($hero->button_text && $hero->button_url)
-                            <a href="{{ $hero->button_url }}" class="bg-accent text-white px-8 py-3 rounded-full text-lg font-medium hover:bg-white hover:text-accent transition-colors duration-300" data-swiper-parallax="-100">
+                            <a href="{{ $hero->button_url }}" class="bg-accent text-dark px-8 py-3 rounded-full text-lg font-medium hover:bg-white hover:text-dark transition-colors duration-300" data-swiper-parallax="-100">
                                 {{ $hero->button_text }}
                             </a>
                         @endif
                     </div>
                 </div>
             @empty
-                <div class="swiper-slide relative bg-gray-900 flex flex-col items-center justify-center text-center px-4">
+                <div class="swiper-slide relative bg-dark flex flex-col items-center justify-center text-center px-4">
                     <h1 class="font-serif text-4xl md:text-6xl text-white font-bold mb-4">Timeless Photography</h1>
-                    <p class="text-xl md:text-2xl text-gray-200 mb-8">Capturing your best moments</p>
+                    <p class="text-xl md:text-2xl text-gray-300 mb-8">Capturing your best moments</p>
                     <div class="flex space-x-4 rtl:space-x-reverse">
-                        <a href="{{ route('services.index') }}" class="bg-accent text-white px-8 py-3 rounded-full hover:bg-white hover:text-accent transition-colors duration-300">{{ __('messages.view_services') }}</a>
-                        <a href="{{ route('pricing') }}" class="bg-white/20 backdrop-blur border border-white/40 text-white px-8 py-3 rounded-full hover:bg-white hover:text-primary transition-colors duration-300">{{ __('messages.view_prices') }}</a>
+                        <a href="{{ route('services.index') }}" class="bg-accent text-dark px-8 py-3 rounded-full hover:bg-white hover:text-dark transition-colors duration-300">{{ __('messages.view_services') }}</a>
+                        <a href="{{ route('pricing') }}" class="bg-white/10 backdrop-blur border border-white/20 text-white px-8 py-3 rounded-full hover:bg-white hover:text-dark transition-colors duration-300">{{ __('messages.view_prices') }}</a>
                     </div>
                 </div>
             @endforelse
@@ -130,7 +130,7 @@
 </section>
 
 <!-- Services Section with Mini Galleries -->
-<section class="py-20 bg-gray-50">
+<section class="py-20 bg-surface">
     <div class="container mx-auto px-4 md:px-8">
         <div class="text-center mb-16">
             <h2 class="font-serif text-3xl md:text-4xl font-bold text-primary mb-4">{{ __('messages.our_services') }}</h2>
@@ -139,7 +139,7 @@
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             @foreach(\App\Models\Service::where('is_active', true)->orderBy('sort_order')->take(6)->get() as $service)
-                <div class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300 group">
+                <div class="bg-card rounded-xl overflow-hidden shadow-lg hover:shadow-2xl hover:shadow-accent/5 transition-all duration-300 group border border-white/5">
                     <!-- Mini Gallery Slider -->
                     <div class="relative h-64 w-full" x-data="{ swiper: null }" x-init="swiper = new Swiper($refs.miniSlider, { modules: [SwiperModules.Navigation, SwiperModules.Pagination], pagination: { el: '.swiper-pagination', clickable: true } })">
                         <div class="swiper h-full w-full" x-ref="miniSlider">
@@ -149,8 +149,8 @@
                                         <img src="{{ $media->getUrl() }}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="{{ $service->title }}">
                                     </div>
                                 @empty
-                                    <div class="swiper-slide bg-gray-200 flex items-center justify-center">
-                                        <span class="text-gray-400">No images</span>
+                                    <div class="swiper-slide bg-surface flex items-center justify-center">
+                                        <span class="text-gray-600">No images</span>
                                     </div>
                                 @endforelse
                             </div>
@@ -160,14 +160,14 @@
                     
                     <div class="p-6">
                         <h3 class="text-xl font-bold text-primary mb-2">{{ $service->title }}</h3>
-                        <p class="text-gray-600 mb-4 line-clamp-2">{{ $service->short_description }}</p>
-                        <div class="flex items-center justify-between border-t border-gray-100 pt-4 mt-4">
+                        <p class="text-gray-500 mb-4 line-clamp-2">{{ $service->short_description }}</p>
+                        <div class="flex items-center justify-between border-t border-white/5 pt-4 mt-4">
                             @if($service->starting_price)
                                 <span class="text-accent font-bold">{{ __('messages.starting_from') }} {{ number_format($service->starting_price) }} {{ __('messages.currency') }}</span>
                             @else
                                 <span></span>
                             @endif
-                            <a href="{{ route('services.show', $service->slug) }}" class="text-primary font-medium hover:text-accent flex items-center space-x-1 rtl:space-x-reverse transition-colors">
+                            <a href="{{ route('services.show', $service->slug) }}" class="text-gray-400 font-medium hover:text-accent flex items-center space-x-1 rtl:space-x-reverse transition-colors">
                                 <span>{{ __('messages.view_details') }}</span>
                                 <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
                             </a>
@@ -178,7 +178,7 @@
         </div>
         
         <div class="text-center mt-12">
-            <a href="{{ route('services.index') }}" class="inline-block border-2 border-primary text-primary px-8 py-3 rounded-full hover:bg-primary hover:text-white transition-colors duration-300 font-medium">
+            <a href="{{ route('services.index') }}" class="inline-block border-2 border-accent/50 text-accent px-8 py-3 rounded-full hover:bg-accent hover:text-dark transition-colors duration-300 font-medium">
                 {{ __('messages.view_all_services') }}
             </a>
         </div>
@@ -186,7 +186,7 @@
 </section>
 
 <!-- Featured Gallery Masonry Preview -->
-<section class="py-20 bg-white">
+<section class="py-20 bg-dark">
     <div class="container mx-auto px-4 md:px-8">
         <div class="text-center mb-16">
             <h2 class="font-serif text-3xl md:text-4xl font-bold text-primary mb-4">{{ __('messages.featured_gallery') }}</h2>
@@ -203,7 +203,7 @@
                                data-pswp-height="{{ $media->getCustomProperty('height', 1080) }}" 
                                target="_blank" class="block w-full h-full">
                                 <img src="{{ $media->getUrl() }}" alt="{{ $item->title }}" class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy" />
-                                <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center flex-col text-white p-4">
+                                <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center flex-col text-white p-4">
                                     <h4 class="font-bold text-lg text-center">{{ $item->title }}</h4>
                                     @if($item->service)
                                         <span class="text-sm text-accent mt-2">{{ $item->service->title }}</span>
@@ -217,7 +217,7 @@
         </div>
 
         <div class="text-center mt-12">
-            <a href="{{ route('gallery') }}" class="inline-block bg-primary text-white px-8 py-3 rounded-full hover:bg-accent transition-colors duration-300 font-medium">
+            <a href="{{ route('gallery') }}" class="inline-block bg-accent text-dark px-8 py-3 rounded-full hover:bg-primary transition-colors duration-300 font-medium">
                 {{ __('messages.view_full_gallery') }}
             </a>
         </div>
@@ -225,10 +225,10 @@
 </section>
 
 <!-- Testimonials -->
-<section class="py-20 bg-primary text-white">
+<section class="py-20 bg-surface">
     <div class="container mx-auto px-4 md:px-8">
         <div class="text-center mb-16">
-            <h2 class="font-serif text-3xl md:text-4xl font-bold mb-4">{{ __('messages.client_testimonials') }}</h2>
+            <h2 class="font-serif text-3xl md:text-4xl font-bold text-primary mb-4">{{ __('messages.client_testimonials') }}</h2>
             <div class="w-24 h-1 bg-accent mx-auto"></div>
         </div>
 
@@ -242,13 +242,13 @@
                                     <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
                                 @endfor
                             </div>
-                            <p class="text-xl md:text-2xl font-serif italic text-gray-300 mb-8 leading-relaxed">"{{ $testimonial->text }}"</p>
+                            <p class="text-xl md:text-2xl font-serif italic text-gray-400 mb-8 leading-relaxed">"{{ $testimonial->text }}"</p>
                             <div class="flex items-center justify-center space-x-4 rtl:space-x-reverse">
                                 @if($testimonial->hasMedia('testimonials_photos'))
                                     <img src="{{ $testimonial->getFirstMediaUrl('testimonials_photos') }}" class="w-16 h-16 rounded-full object-cover border-2 border-accent">
                                 @endif
                                 <div class="text-start rtl:text-end">
-                                    <h4 class="font-bold text-lg">{{ $testimonial->client_name }}</h4>
+                                    <h4 class="font-bold text-lg text-primary">{{ $testimonial->client_name }}</h4>
                                     @if($testimonial->service)
                                         <p class="text-sm text-accent">{{ $testimonial->service->title }}</p>
                                     @endif
@@ -257,7 +257,7 @@
                         </div>
                     @empty
                         <div class="swiper-slide text-center">
-                            <p class="text-xl text-gray-400">No testimonials yet.</p>
+                            <p class="text-xl text-gray-600">No testimonials yet.</p>
                         </div>
                     @endforelse
                 </div>
@@ -268,16 +268,16 @@
 </section>
 
 <!-- CTA -->
-<section class="py-24 bg-gray-50 text-center relative overflow-hidden">
+<section class="py-24 bg-dark text-center relative overflow-hidden">
     <!-- Decorative elements -->
-    <div class="absolute top-0 left-0 w-64 h-64 bg-accent/10 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
-    <div class="absolute bottom-0 right-0 w-64 h-64 bg-accent/10 rounded-full blur-3xl translate-x-1/2 translate-y-1/2"></div>
+    <div class="absolute top-0 left-0 w-64 h-64 bg-accent/5 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
+    <div class="absolute bottom-0 right-0 w-64 h-64 bg-accent/5 rounded-full blur-3xl translate-x-1/2 translate-y-1/2"></div>
     
     <div class="container mx-auto px-4 relative z-10">
         <h2 class="font-serif text-4xl md:text-5xl font-bold text-primary mb-6">{{ __('messages.ready_to_book') }}</h2>
-        <p class="text-xl text-gray-600 mb-10 max-w-2xl mx-auto">{{ __('messages.cta_description') }}</p>
+        <p class="text-xl text-gray-500 mb-10 max-w-2xl mx-auto">{{ __('messages.cta_description') }}</p>
         <div class="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-6 rtl:space-x-reverse">
-            <a href="{{ route('contact') }}" class="w-full sm:w-auto bg-primary text-white px-10 py-4 rounded-full text-lg font-bold hover:bg-accent transition-colors duration-300 shadow-xl">
+            <a href="{{ route('contact') }}" class="w-full sm:w-auto bg-accent text-dark px-10 py-4 rounded-full text-lg font-bold hover:bg-primary transition-colors duration-300 shadow-xl">
                 {{ __('messages.contact_us') }}
             </a>
             @php $whatsapp = \App\Models\WebsiteSetting::first()?->whatsapp_number; @endphp

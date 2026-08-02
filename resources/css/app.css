@@ -4,7 +4,7 @@
 
 @layer base {
     body {
-        @apply antialiased text-gray-800 bg-white;
+        @apply antialiased text-secondary bg-dark;
     }
 
     html[dir="rtl"] body,
@@ -16,7 +16,7 @@
 
 @layer utilities {
     .glassmorphism {
-        @apply bg-white/70 backdrop-blur-md border border-white/20 shadow-lg;
+        @apply bg-white/5 backdrop-blur-md border border-white/10 shadow-lg;
     }
     
     .text-gradient {
