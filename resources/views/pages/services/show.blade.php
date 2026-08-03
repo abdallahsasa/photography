@@ -12,14 +12,14 @@
         @endif
     </div>
     <div class="container mx-auto px-4 md:px-8 relative z-10 text-center">
-        <h1 class="font-serif text-4xl md:text-6xl font-bold mb-4 text-primary">{{ $service->title }}</h1>
+        <h1 class="font-serif text-4xl md:text-6xl font-bold mb-4 text-primary" data-aos="fade-down">{{ $service->title }}</h1>
         @if($service->note)
-            <div class="mb-6 inline-flex items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-red-500/10 border border-red-500/20 backdrop-blur-sm">
+            <div class="mb-6 inline-flex items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-red-500/10 border border-red-500/20 backdrop-blur-sm" data-aos="fade-up" data-aos-delay="100">
                 <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
                 <span class="text-sm font-bold text-red-500 tracking-wider">{{ $service->note }}</span>
             </div>
         @endif
-        <p class="text-xl md:text-2xl text-gray-400 max-w-3xl mx-auto">{{ $service->short_description }}</p>
+        <p class="text-xl md:text-2xl text-gray-400 max-w-3xl mx-auto" data-aos="fade-up" data-aos-delay="200">{{ $service->short_description }}</p>
     </div>
 </div>
 
@@ -31,13 +31,13 @@
             
             <!-- Gallery -->
             <div x-data x-init="let lightbox = new PhotoSwipeLightbox({ gallery: '#service-gallery', children: 'a', pswpModule: () => import('photoswipe') }); lightbox.init();">
-                <h2 class="text-2xl font-bold text-primary mb-6 border-b border-white/10 pb-2">{{ __('messages.gallery') }}</h2>
+                <h2 class="text-2xl font-bold text-primary mb-6 border-b border-white/10 pb-2" data-aos="fade-up">{{ __('messages.gallery') }}</h2>
                 <div id="service-gallery" class="grid grid-cols-2 md:grid-cols-3 gap-4">
                     @foreach($service->getMedia('services_gallery') as $media)
                         <a href="{{ $media->getUrl() }}" 
                            data-pswp-width="{{ $media->getCustomProperty('width', 1920) }}" 
                            data-pswp-height="{{ $media->getCustomProperty('height', 1080) }}" 
-                           target="_blank" class="block aspect-square overflow-hidden rounded-lg group">
+                           target="_blank" class="block aspect-square overflow-hidden rounded-lg group" data-aos="zoom-in" data-aos-delay="{{ $loop->index * 100 }}">
                             <img src="{{ $media->getUrl() }}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="{{ $service->title }}">
                         </a>
                     @endforeach
@@ -46,8 +46,8 @@
 
             <!-- Description -->
             <div>
-                <h2 class="text-2xl font-bold text-primary mb-6 border-b border-white/10 pb-2">{{ __('messages.description') }}</h2>
-                <div class="prose max-w-none text-gray-400 leading-relaxed">
+                <h2 class="text-2xl font-bold text-primary mb-6 border-b border-white/10 pb-2" data-aos="fade-up">{{ __('messages.description') }}</h2>
+                <div class="prose max-w-none text-gray-400 leading-relaxed" data-aos="fade-up" data-aos-delay="100">
                     {!! nl2br(e($service->description)) !!}
                 </div>
             </div>
@@ -55,10 +55,10 @@
             <!-- FAQs -->
             @if($service->faqs->count() > 0)
                 <div x-data="{ active: null }">
-                    <h2 class="text-2xl font-bold text-primary mb-6 border-b border-white/10 pb-2">{{ __('messages.faqs') }}</h2>
+                    <h2 class="text-2xl font-bold text-primary mb-6 border-b border-white/10 pb-2" data-aos="fade-up">{{ __('messages.faqs') }}</h2>
                     <div class="space-y-4">
                         @foreach($service->faqs as $index => $faq)
-                            <div class="border border-white/10 rounded-lg overflow-hidden">
+                            <div class="border border-white/10 rounded-lg overflow-hidden" data-aos="fade-up" data-aos-delay="{{ $loop->index * 100 }}">
                                 <button @click="active = active === {{ $index }} ? null : {{ $index }}" class="w-full text-start px-6 py-4 bg-card hover:bg-surface font-medium text-primary flex justify-between items-center transition-colors">
                                     <span>{{ $faq->question }}</span>
                                     <svg class="w-5 h-5 transform transition-transform duration-300" :class="{'rotate-180': active === {{ $index }}}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
@@ -81,10 +81,10 @@
             <!-- Packages -->
             @if($service->packages->count() > 0)
                 <div class="bg-card rounded-xl p-6 shadow-md border border-white/5">
-                    <h3 class="text-xl font-bold text-primary mb-6 text-center uppercase tracking-wider">{{ __('messages.pricing_packages') }}</h3>
+                    <h3 class="text-xl font-bold text-primary mb-6 text-center uppercase tracking-wider" data-aos="fade-up">{{ __('messages.pricing_packages') }}</h3>
                     <div class="space-y-6">
                         @foreach($service->packages as $package)
-                            <div class="bg-surface p-6 rounded-lg shadow-sm border border-white/5 {{ $package->is_featured ? 'ring-2 ring-accent relative' : '' }}">
+                            <div data-aos="fade-up" data-aos-delay="{{ $loop->index * 100 }}" class="bg-surface p-6 rounded-lg shadow-sm border border-white/5 {{ $package->is_featured ? 'ring-2 ring-accent relative' : '' }}">
                                 @if($package->is_featured)
                                     <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-accent text-dark px-3 py-1 rounded-full text-xs font-bold uppercase">{{ __('messages.popular') }}</span>
                                 @endif

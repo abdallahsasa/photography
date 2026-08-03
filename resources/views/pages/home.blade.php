@@ -55,7 +55,7 @@
     <!-- Services Section with Mini Galleries -->
     <section class="py-20 bg-surface">
         <div class="container mx-auto px-4 md:px-8">
-            <div class="text-center mb-16">
+            <div class="text-center mb-16" data-aos="fade-down">
                 <h2 class="font-serif text-3xl md:text-4xl font-bold text-primary mb-4">{{ __('messages.our_services') }}
                 </h2>
                 <div class="w-24 h-1 bg-accent mx-auto"></div>
@@ -63,7 +63,7 @@
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 @foreach(\App\Models\Service::where('is_active', true)->orderBy('sort_order')->take(6)->get() as $service)
-                    <div
+                    <div data-aos="fade-up" data-aos-delay="{{ $loop->index * 100 }}"
                         class="bg-card rounded-xl overflow-hidden shadow-lg hover:shadow-2xl hover:shadow-accent/5 transition-all duration-300 group border border-white/5">
                         <!-- Mini Gallery Slider -->
                         <div class="relative h-64 w-full" x-data="{ swiper: null }"
@@ -217,7 +217,7 @@
     <!-- Featured Gallery Masonry Preview -->
     <section class="py-20 bg-dark">
         <div class="container mx-auto px-4 md:px-8">
-            <div class="text-center mb-16">
+            <div class="text-center mb-16" data-aos="fade-down">
                 <h2 class="font-serif text-3xl md:text-4xl font-bold text-primary mb-4">
                     {{ __('messages.featured_gallery') }}</h2>
                 <div class="w-24 h-1 bg-accent mx-auto"></div>
@@ -228,7 +228,7 @@
                 <div id="featured-gallery">
                     @foreach(\App\Models\GalleryItem::where('is_featured', true)->where('is_active', true)->take(9)->get() as $item)
                         @if($media = $item->getFirstMedia('gallery_items_images'))
-                            <div class="masonry-item relative group overflow-hidden rounded-lg">
+                            <div class="masonry-item relative group overflow-hidden rounded-lg" data-aos="zoom-in" data-aos-delay="{{ $loop->index * 50 }}">
                                 <a href="{{ $media->getUrl() }}" data-pswp-width="{{ $media->getCustomProperty('width', 1920) }}"
                                     data-pswp-height="{{ $media->getCustomProperty('height', 1080) }}" target="_blank"
                                     class="block w-full h-full">
@@ -261,13 +261,13 @@
     <!-- Testimonials -->
     <section class="py-20 bg-surface">
         <div class="container mx-auto px-4 md:px-8">
-            <div class="text-center mb-16">
+            <div class="text-center mb-16" data-aos="fade-down">
                 <h2 class="font-serif text-3xl md:text-4xl font-bold text-primary mb-4">
                     {{ __('messages.client_testimonials') }}</h2>
                 <div class="w-24 h-1 bg-accent mx-auto"></div>
             </div>
 
-            <div class="relative max-w-4xl mx-auto" x-data="{ swiper: null }"
+            <div class="relative max-w-4xl mx-auto" data-aos="zoom-in" x-data="{ swiper: null }"
                 x-init="swiper = new Swiper($refs.testimonialSlider, { modules: [SwiperModules.Navigation, SwiperModules.Pagination, SwiperModules.Autoplay], autoplay: { delay: 6000 }, pagination: { el: '.swiper-pagination', clickable: true } })">
                 <div class="swiper" x-ref="testimonialSlider">
                     <div class="swiper-wrapper mb-12">

@@ -5,7 +5,7 @@
 @section('content')
 <div class="bg-dark pt-[7em] pb-20 min-h-screen">
     <div class="container mx-auto px-4 md:px-8">
-        <div class="text-center mb-12">
+        <div class="text-center mb-12" data-aos="fade-down">
             <h1 class="font-serif text-4xl md:text-5xl font-bold text-primary mb-4">{{ __('messages.our_portfolio') }}</h1>
             <div class="w-24 h-1 bg-accent mx-auto mb-8"></div>
             <p class="text-gray-500 max-w-2xl mx-auto">{{ __('messages.portfolio_description') }}</p>
@@ -13,7 +13,7 @@
 
         <div x-data="{ filter: 'all' }">
             <!-- Filters -->
-            <div class="flex flex-wrap justify-center gap-4 mb-12">
+            <div class="flex flex-wrap justify-center gap-4 mb-12" data-aos="fade-up">
                 <button @click="filter = 'all'" :class="{ 'bg-accent text-dark': filter === 'all', 'bg-card text-gray-400 hover:text-accent': filter !== 'all' }" class="px-6 py-2 rounded-full border border-white/10 transition-colors shadow-sm font-medium">
                     {{ __('messages.all') }}
                 </button>
@@ -29,7 +29,7 @@
                 <div id="portfolio-gallery">
                     @foreach(\App\Models\GalleryItem::where('is_active', true)->latest('shoot_date')->get() as $item)
                         @if($media = $item->getFirstMedia('gallery_items_images'))
-                            <div class="masonry-item relative group overflow-hidden rounded-lg mb-4" x-show="filter === 'all' || filter === '{{ $item->service_id }}'" x-transition>
+                            <div class="masonry-item relative group overflow-hidden rounded-lg mb-4" x-show="filter === 'all' || filter === '{{ $item->service_id }}'" x-transition data-aos="zoom-in" data-aos-delay="{{ $loop->index * 50 }}">
                                 <a href="{{ $media->getUrl() }}" 
                                    data-pswp-width="{{ $media->getCustomProperty('width', 1920) }}" 
                                    data-pswp-height="{{ $media->getCustomProperty('height', 1080) }}" 

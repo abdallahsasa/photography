@@ -7,7 +7,7 @@
     <div class="container mx-auto px-4 md:px-8">
         <div class="flex flex-col lg:flex-row items-center lg:items-start gap-16">
             <!-- Left: Image (Placeholder or logo for now) -->
-            <div class="w-full lg:w-1/2">
+            <div class="w-full lg:w-1/2" data-aos="fade-right">
                 <div class="relative rounded-2xl overflow-hidden shadow-2xl aspect-[4/5] bg-surface flex items-center justify-center">
                     @php $settings = \App\Models\WebsiteSetting::first(); @endphp
                     @if($settings && $settings->hasMedia('logo'))
@@ -23,7 +23,7 @@
             </div>
 
             <!-- Right: Content -->
-            <div class="w-full lg:w-1/2 pt-8 lg:pt-16">
+            <div class="w-full lg:w-1/2 pt-8 lg:pt-16" data-aos="fade-left">
                 <h1 class="font-serif text-4xl md:text-5xl font-bold text-primary mb-6">{{ __('messages.about_us') }}</h1>
                 <div class="w-20 h-1 bg-accent mb-8"></div>
                 

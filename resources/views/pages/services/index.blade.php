@@ -5,7 +5,7 @@
 @section('content')
 <div class="bg-dark pt-[7em] pb-20">
     <div class="container mx-auto px-4 md:px-8">
-        <div class="text-center mb-16">
+        <div class="text-center mb-16" data-aos="fade-down">
             <h1 class="font-serif text-4xl md:text-5xl font-bold text-primary mb-4">{{ __('messages.our_services') }}</h1>
             <div class="w-24 h-1 bg-accent mx-auto"></div>
         </div>
@@ -20,7 +20,7 @@
                 {{-- Services sharing the same sort_order → side-by-side 2-column row --}}
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
                     @foreach($group as $service)
-                        <div class="bg-card rounded-xl overflow-hidden shadow-lg hover:shadow-2xl hover:shadow-accent/5 transition-all duration-300 group border border-white/5">
+                        <div data-aos="fade-up" class="bg-card rounded-xl overflow-hidden shadow-lg hover:shadow-2xl hover:shadow-accent/5 transition-all duration-300 group border border-white/5">
                             <div class="relative h-72 w-full" x-data="{ swiper: null }" x-init="swiper = new Swiper($refs.miniSlider, { modules: [SwiperModules.Navigation, SwiperModules.Pagination], pagination: { el: '.swiper-pagination', clickable: true } })">
                                 <div class="swiper h-full w-full" x-ref="miniSlider">
                                     <div class="swiper-wrapper">
@@ -70,7 +70,7 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-8">
                 @endif
                 @foreach($group as $service)
-                    <div class="bg-card rounded-xl overflow-hidden shadow-lg hover:shadow-2xl hover:shadow-accent/5 transition-all duration-300 group border border-white/5">
+                    <div data-aos="fade-up" class="bg-card rounded-xl overflow-hidden shadow-lg hover:shadow-2xl hover:shadow-accent/5 transition-all duration-300 group border border-white/5">
                         <div class="relative h-72 w-full" x-data="{ swiper: null }" x-init="swiper = new Swiper($refs.miniSlider, { modules: [SwiperModules.Navigation, SwiperModules.Pagination], pagination: { el: '.swiper-pagination', clickable: true } })">
                             <div class="swiper h-full w-full" x-ref="miniSlider">
                                 <div class="swiper-wrapper">
