@@ -12,6 +12,14 @@
         $defaultDesc = $settings->default_seo_description ?? 'Professional Photography Services';
     @endphp
 
+    @if($settings && $settings->hasMedia('logo'))
+        <link rel="icon" href="{{ $settings->getFirstMediaUrl('logo') }}" type="image/png">
+        <link rel="apple-touch-icon" href="{{ $settings->getFirstMediaUrl('logo') }}">
+    @else
+        <link rel="icon" href="{{ asset('images/logo.png') }}" type="image/png">
+        <link rel="apple-touch-icon" href="{{ asset('images/logo.png') }}">
+    @endif
+
     <title>@yield('title', $defaultTitle)</title>
     
     <!-- Primary Meta Tags -->
