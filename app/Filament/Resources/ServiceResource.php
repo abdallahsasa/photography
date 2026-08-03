@@ -29,6 +29,10 @@ class ServiceResource extends Resource
                 Forms\Components\TextInput::make('title')
                     ->required()
                     ->columnSpanFull(),
+                Forms\Components\TextInput::make('note')
+                    ->label('Note / Subtitle')
+                    ->hint('A short highlighted note that appears under the service title')
+                    ->columnSpanFull(),
                 Forms\Components\TextInput::make('slug')
                     ->required()
                     ->columnSpanFull(),

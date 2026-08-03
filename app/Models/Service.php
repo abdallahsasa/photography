@@ -15,6 +15,7 @@ class Service extends Model implements HasMedia
 
     protected $fillable = [
         'title',
+        'note',
         'slug',
         'short_description',
         'description',
@@ -27,6 +28,7 @@ class Service extends Model implements HasMedia
 
     public $translatable = [
         'title',
+        'note',
         'slug',
         'short_description',
         'description',

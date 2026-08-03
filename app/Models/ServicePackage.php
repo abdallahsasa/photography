@@ -13,6 +13,7 @@ class ServicePackage extends Model
     protected $fillable = [
         'service_id',
         'title',
+        'note',
         'price',
         'duration',
         'edited_photos_count',
@@ -24,6 +25,7 @@ class ServicePackage extends Model
 
     public $translatable = [
         'title',
+        'note',
         'duration',
         'delivery_time',
         'features',

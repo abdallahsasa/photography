@@ -33,6 +33,10 @@ class ServicePackageResource extends Resource
                     ->required(),
                 Forms\Components\TextInput::make('title')
                     ->required(),
+                Forms\Components\TextInput::make('note')
+                    ->label('Note / Subtitle')
+                    ->hint('A short highlighted note under the package title')
+                    ->columnSpanFull(),
                 Forms\Components\TextInput::make('price')
                     ->numeric()
                     ->required(),

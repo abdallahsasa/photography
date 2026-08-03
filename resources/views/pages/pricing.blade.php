@@ -5,7 +5,7 @@
 @section('content')
 <div class="bg-dark pt-[7em] pb-20 min-h-screen">
     <div class="container mx-auto px-4 md:px-8">
-        <div class="text-center mb-16">
+        <div class="text-center mb-16" data-aos="fade-down">
             <h1 class="font-serif text-4xl md:text-5xl font-bold text-primary mb-4">{{ __('messages.investment') }}</h1>
             <div class="w-24 h-1 bg-accent mx-auto mb-8"></div>
             <p class="text-gray-500 max-w-2xl mx-auto">{{ __('messages.pricing_description') }}</p>
@@ -13,11 +13,20 @@
 
         <div class="space-y-24">
             @foreach(\App\Models\Service::whereHas('packages')->where('is_active', true)->orderBy('sort_order')->get() as $service)
-                <div>
-                    <h2 class="text-3xl font-serif font-bold text-center text-primary mb-12">{{ $service->title }}</h2>
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 justify-center">
+                <div class="mb-24">
+                    <h2 class="text-3xl font-serif font-bold text-center text-primary mb-4" data-aos="fade-up">{{ $service->title }}</h2>
+                    @if($service->note)
+                        <div class="flex justify-center mb-12" data-aos="fade-up" data-aos-delay="100">
+                            <div class="inline-flex items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-red-500/10 border border-red-500/20">
+                                <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+                                <span class="text-sm font-bold text-red-500 tracking-wider">{{ $service->note }}</span>
+                            </div>
+                        </div>
+                    @endif
+                    @php $pkgCount = $service->packages->count(); @endphp
+                    <div class="grid grid-cols-1 md:grid-cols-2 {{ $pkgCount == 1 ? 'lg:grid-cols-1 max-w-md mx-auto' : ($pkgCount == 2 ? 'lg:grid-cols-2 max-w-5xl mx-auto' : 'lg:grid-cols-3') }} gap-8 justify-center">
                         @foreach($service->packages as $package)
-                            <div class="bg-card rounded-2xl p-8 shadow-lg hover:shadow-2xl hover:shadow-accent/5 transition-all duration-300 relative flex flex-col {{ $package->is_featured ? 'border-2 border-accent scale-105 z-10' : 'border border-white/5' }}">
+                            <div data-aos="fade-up" data-aos-delay="{{ 100 + ($loop->index * 100) }}" class="bg-card rounded-2xl p-8 shadow-lg hover:shadow-2xl hover:shadow-accent/5 transition-all duration-300 relative flex flex-col {{ $package->is_featured ? 'border-2 border-accent scale-105 z-10' : 'border border-white/5' }}">
                                 @if($package->is_featured)
                                     <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-accent text-dark px-6 py-1 rounded-full text-sm font-bold uppercase tracking-wider">
                                         {{ __('messages.popular') }}
@@ -26,6 +35,14 @@
                                 
                                 <div class="text-center border-b border-white/5 pb-6 mb-6">
                                     <h3 class="text-2xl font-bold text-primary mb-2">{{ $package->title }}</h3>
+                                    @if($package->note)
+                                        <div class="flex justify-center mb-4">
+                                            <div class="inline-flex items-center justify-center gap-1.5 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/20">
+                                                <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span>
+                                                <span class="text-[12px] font-bold text-red-500 tracking-wide">{{ $package->note }}</span>
+                                            </div>
+                                        </div>
+                                    @endif
                                     <div class="mb-4">
                                         <span class="text-4xl font-bold text-accent">{{ number_format($package->price) }} {{ __('messages.currency') }}</span>
                                     </div>

@@ -12,7 +12,13 @@
         @endif
     </div>
     <div class="container mx-auto px-4 md:px-8 relative z-10 text-center">
-        <h1 class="font-serif text-4xl md:text-6xl font-bold mb-6 text-primary">{{ $service->title }}</h1>
+        <h1 class="font-serif text-4xl md:text-6xl font-bold mb-4 text-primary">{{ $service->title }}</h1>
+        @if($service->note)
+            <div class="mb-6 inline-flex items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-red-500/10 border border-red-500/20 backdrop-blur-sm">
+                <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+                <span class="text-sm font-bold text-red-500 tracking-wider">{{ $service->note }}</span>
+            </div>
+        @endif
         <p class="text-xl md:text-2xl text-gray-400 max-w-3xl mx-auto">{{ $service->short_description }}</p>
     </div>
 </div>
@@ -83,6 +89,14 @@
                                     <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-accent text-dark px-3 py-1 rounded-full text-xs font-bold uppercase">{{ __('messages.popular') }}</span>
                                 @endif
                                 <h4 class="text-lg font-bold text-primary text-center">{{ $package->title }}</h4>
+                                @if($package->note)
+                                    <div class="flex justify-center mt-2 mb-2">
+                                        <div class="inline-flex items-center justify-center gap-1.5 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/20">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span>
+                                            <span class="text-[12px] font-bold text-red-500 tracking-wide">{{ $package->note }}</span>
+                                        </div>
+                                    </div>
+                                @endif
                                 <div>
                                     <span class="text-3xl font-bold text-accent">{{ number_format($package->price) }} {{ __('messages.currency') }}</span>
                                 </div>
