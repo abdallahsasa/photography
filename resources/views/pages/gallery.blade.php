@@ -25,15 +25,15 @@
             </div>
 
             <!-- Masonry Grid -->
-            <div class="masonry-grid" x-data x-init="let lightbox = new PhotoSwipeLightbox({ gallery: '#portfolio-gallery', children: 'a', pswpModule: () => import('photoswipe') }); lightbox.init();">
+            <div class="masonry-grid">
                 <div id="portfolio-gallery">
                     @foreach(\App\Models\GalleryItem::where('is_active', true)->latest('shoot_date')->get() as $item)
                         @if($media = $item->getFirstMedia('gallery_items_images'))
                             <div class="masonry-item relative group overflow-hidden rounded-lg mb-4" x-show="filter === 'all' || filter === '{{ $item->service_id }}'" x-transition data-aos="zoom-in" data-aos-delay="{{ $loop->index * 50 }}">
                                 <a href="{{ $media->getUrl() }}" 
-                                   data-pswp-width="{{ $media->getCustomProperty('width', 1920) }}" 
-                                   data-pswp-height="{{ $media->getCustomProperty('height', 1080) }}" 
-                                   target="_blank" class="block w-full h-full">
+                                   data-fancybox="portfolio-gallery" 
+                                   data-caption="{{ $item->title }}" 
+                                   class="block w-full h-full">
                                     <img src="{{ $media->getUrl() }}" alt="{{ $item->title }}" class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy" />
                                     <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center flex-col text-white p-4">
                                         <h4 class="font-bold text-lg text-center">{{ $item->title }}</h4>

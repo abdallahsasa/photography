@@ -16,6 +16,7 @@ class EditService extends EditRecord
     protected function getHeaderActions(): array
     {
         return [
+            \Filament\Actions\LocaleSwitcher::make(),
             Actions\DeleteAction::make(),
         ];
     }

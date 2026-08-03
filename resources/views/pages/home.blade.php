@@ -223,14 +223,14 @@
                 <div class="w-24 h-1 bg-accent mx-auto"></div>
             </div>
 
-            <div class="masonry-grid" x-data
-                x-init="let lightbox = new PhotoSwipeLightbox({ gallery: '#featured-gallery', children: 'a', pswpModule: () => import('photoswipe') }); lightbox.init();">
+            <div class="masonry-grid">
                 <div id="featured-gallery">
                     @foreach(\App\Models\GalleryItem::where('is_featured', true)->where('is_active', true)->take(9)->get() as $item)
                         @if($media = $item->getFirstMedia('gallery_items_images'))
                             <div class="masonry-item relative group overflow-hidden rounded-lg" data-aos="zoom-in" data-aos-delay="{{ $loop->index * 50 }}">
-                                <a href="{{ $media->getUrl() }}" data-pswp-width="{{ $media->getCustomProperty('width', 1920) }}"
-                                    data-pswp-height="{{ $media->getCustomProperty('height', 1080) }}" target="_blank"
+                                <a href="{{ $media->getUrl() }}" 
+                                    data-fancybox="featured-gallery" 
+                                    data-caption="{{ $item->title }}" 
                                     class="block w-full h-full">
                                     <img src="{{ $media->getUrl() }}" alt="{{ $item->title }}"
                                         class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-110"

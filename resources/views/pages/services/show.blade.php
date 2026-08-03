@@ -30,14 +30,14 @@
         <div class="lg:col-span-2 space-y-12">
             
             <!-- Gallery -->
-            <div x-data x-init="let lightbox = new PhotoSwipeLightbox({ gallery: '#service-gallery', children: 'a', pswpModule: () => import('photoswipe') }); lightbox.init();">
+            <div>
                 <h2 class="text-2xl font-bold text-primary mb-6 border-b border-white/10 pb-2" data-aos="fade-up">{{ __('messages.gallery') }}</h2>
                 <div id="service-gallery" class="grid grid-cols-2 md:grid-cols-3 gap-4">
                     @foreach($service->getMedia('services_gallery') as $media)
                         <a href="{{ $media->getUrl() }}" 
-                           data-pswp-width="{{ $media->getCustomProperty('width', 1920) }}" 
-                           data-pswp-height="{{ $media->getCustomProperty('height', 1080) }}" 
-                           target="_blank" class="block aspect-square overflow-hidden rounded-lg group" data-aos="zoom-in" data-aos-delay="{{ $loop->index * 100 }}">
+                           data-fancybox="service-gallery" 
+                           data-caption="{{ $service->title }}" 
+                           class="block aspect-square overflow-hidden rounded-lg group" data-aos="zoom-in" data-aos-delay="{{ $loop->index * 100 }}">
                             <img src="{{ $media->getUrl() }}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="{{ $service->title }}">
                         </a>
                     @endforeach
