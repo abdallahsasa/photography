@@ -1,6 +1,6 @@
-<header class="fixed w-full top-0 z-50 transition-all duration-300 bg-dark/90 backdrop-blur-lg border-b border-white/5 py-3"
-    x-data="{ mobileMenuOpen: false }">
-    <div class="container mx-auto px-4 md:px-8 flex items-center justify-between">
+<div x-data="{ mobileMenuOpen: false }">
+    <header class="fixed w-full top-0 z-50 transition-all duration-300 bg-dark/90 backdrop-blur-lg border-b border-white/5 py-3">
+        <div class="container mx-auto px-4 md:px-8 flex items-center justify-between">
         <!-- Logo -->
         <a href="{{ route('home') }}" class="flex items-center gap-2 z-50">
             @if(file_exists(public_path('images/logo.png')))
@@ -93,37 +93,39 @@
             </svg>
         </button>
 
-        <!-- Mobile Navigation -->
-        <div x-show="mobileMenuOpen" x-cloak
-            class="fixed inset-0 bg-dark/95 backdrop-blur-xl z-40 flex flex-col items-center pt-32 pb-8 px-6 space-y-6 text-xl text-gray-300 overflow-y-auto"
-            x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-4"
-            x-transition:enter-end="opacity-100 translate-y-0" x-transition:leave="transition ease-in duration-200"
-            x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 translate-y-4">
+    </div>
+    </header>
 
-            <a @click="mobileMenuOpen = false" href="{{ route('home') }}"
-                class="hover:text-accent transition-colors">{{ __('messages.home') }}</a>
-            <a @click="mobileMenuOpen = false" href="{{ route('services.index') }}"
-                class="hover:text-accent transition-colors">{{ __('messages.services') }}</a>
-            <a @click="mobileMenuOpen = false" href="{{ route('gallery') }}"
-                class="hover:text-accent transition-colors">{{ __('messages.gallery') }}</a>
-            <a @click="mobileMenuOpen = false" href="{{ route('pricing') }}"
-                class="hover:text-accent transition-colors">{{ __('messages.pricing') }}</a>
-            <a @click="mobileMenuOpen = false" href="{{ route('about') }}"
-                class="hover:text-accent transition-colors">{{ __('messages.about') }}</a>
-            <a @click="mobileMenuOpen = false" href="{{ route('contact') }}"
-                class="hover:text-accent transition-colors">{{ __('messages.contact') }}</a>
+    <!-- Mobile Navigation -->
+    <div x-show="mobileMenuOpen" x-cloak
+        class="fixed inset-0 bg-dark bg-opacity-95 backdrop-blur-xl z-40 flex flex-col items-center pt-32 pb-8 px-6 space-y-6 text-xl text-gray-300 overflow-y-auto"
+        x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-4"
+        x-transition:enter-end="opacity-100 translate-y-0" x-transition:leave="transition ease-in duration-200"
+        x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 translate-y-4">
 
-            <div class="flex space-x-4 rtl:space-x-reverse mt-4">
-                @foreach(LaravelLocalization::getSupportedLocales() as $localeCode => $properties)
-                    <a rel="alternate" hreflang="{{ $localeCode }}"
-                        href="{{ LaravelLocalization::getLocalizedURL($localeCode, null, [], true) }}"
-                        class="text-sm border border-white/10 px-3 py-1 rounded-full hover:border-accent hover:text-accent {{ app()->getLocale() === $localeCode ? 'bg-accent text-dark border-accent' : 'text-gray-400' }}">
-                        {{ strtoupper($localeCode) }}
-                    </a>
-                @endforeach
-            </div>
+        <a @click="mobileMenuOpen = false" href="{{ route('home') }}"
+            class="hover:text-accent transition-colors">{{ __('messages.home') }}</a>
+        <a @click="mobileMenuOpen = false" href="{{ route('services.index') }}"
+            class="hover:text-accent transition-colors">{{ __('messages.services') }}</a>
+        <a @click="mobileMenuOpen = false" href="{{ route('gallery') }}"
+            class="hover:text-accent transition-colors">{{ __('messages.gallery') }}</a>
+        <a @click="mobileMenuOpen = false" href="{{ route('pricing') }}"
+            class="hover:text-accent transition-colors">{{ __('messages.pricing') }}</a>
+        <a @click="mobileMenuOpen = false" href="{{ route('about') }}"
+            class="hover:text-accent transition-colors">{{ __('messages.about') }}</a>
+        <a @click="mobileMenuOpen = false" href="{{ route('contact') }}"
+            class="hover:text-accent transition-colors">{{ __('messages.contact') }}</a>
+
+        <div class="flex space-x-4 rtl:space-x-reverse mt-4">
+            @foreach(LaravelLocalization::getSupportedLocales() as $localeCode => $properties)
+                <a rel="alternate" hreflang="{{ $localeCode }}"
+                    href="{{ LaravelLocalization::getLocalizedURL($localeCode, null, [], true) }}"
+                    class="text-sm border border-white/10 px-3 py-1 rounded-full hover:border-accent hover:text-accent {{ app()->getLocale() === $localeCode ? 'bg-accent text-dark border-accent' : 'text-gray-400' }}">
+                    {{ strtoupper($localeCode) }}
+                </a>
+            @endforeach
         </div>
     </div>
-</header>
+</div>
 <!-- Spacer to prevent content from hiding under fixed header -->
 <div class="h-24 md:h-28 lg:h-32"></div>
