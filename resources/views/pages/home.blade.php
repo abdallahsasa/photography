@@ -77,7 +77,7 @@
                         class="bg-card rounded-xl overflow-hidden shadow-lg hover:shadow-2xl hover:shadow-accent/5 transition-all duration-300 group border border-white/5">
                         <!-- Mini Gallery Slider -->
                         <div class="relative h-64 w-full" x-data="{ swiper: null }"
-                            x-init="swiper = new Swiper($refs.miniSlider, { modules: [SwiperModules.Navigation, SwiperModules.Pagination], pagination: { el: '.swiper-pagination', clickable: true } })">
+                            x-init="swiper = new Swiper($refs.miniSlider, { modules: [SwiperModules.Navigation, SwiperModules.Pagination, SwiperModules.Autoplay], autoplay: { delay: 2500 + (Math.random() * 2000), disableOnInteraction: false }, speed: 1000, pagination: { el: '.swiper-pagination', clickable: true } })">
                             <div class="swiper h-full w-full" x-ref="miniSlider">
                                 <div class="swiper-wrapper">
                                     @forelse($service->getMedia('services_gallery') as $media)

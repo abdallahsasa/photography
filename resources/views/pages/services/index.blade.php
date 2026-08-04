@@ -21,7 +21,7 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
                     @foreach($group as $service)
                         <div data-aos="fade-up" class="bg-card rounded-xl overflow-hidden shadow-lg hover:shadow-2xl hover:shadow-accent/5 transition-all duration-300 group border border-white/5">
-                            <div class="relative h-72 w-full" x-data="{ swiper: null }" x-init="swiper = new Swiper($refs.miniSlider, { modules: [SwiperModules.Navigation, SwiperModules.Pagination], pagination: { el: '.swiper-pagination', clickable: true } })">
+                            <div class="relative h-72 w-full" x-data="{ swiper: null }" x-init="swiper = new Swiper($refs.miniSlider, { modules: [SwiperModules.Navigation, SwiperModules.Pagination, SwiperModules.Autoplay], autoplay: { delay: 2500 + (Math.random() * 2000), disableOnInteraction: false }, speed: 1000, pagination: { el: '.swiper-pagination', clickable: true } })">
                                 <div class="swiper h-full w-full" x-ref="miniSlider">
                                     <div class="swiper-wrapper">
                                         @forelse($service->getMedia('services_gallery') as $media)
@@ -71,7 +71,7 @@
                 @endif
                 @foreach($group as $service)
                     <div data-aos="fade-up" class="bg-card rounded-xl overflow-hidden shadow-lg hover:shadow-2xl hover:shadow-accent/5 transition-all duration-300 group border border-white/5">
-                        <div class="relative h-72 w-full" x-data="{ swiper: null }" x-init="swiper = new Swiper($refs.miniSlider, { modules: [SwiperModules.Navigation, SwiperModules.Pagination], pagination: { el: '.swiper-pagination', clickable: true } })">
+                        <div class="relative h-72 w-full" x-data="{ swiper: null }" x-init="swiper = new Swiper($refs.miniSlider, { modules: [SwiperModules.Navigation, SwiperModules.Pagination, SwiperModules.Autoplay], autoplay: { delay: 2500 + (Math.random() * 2000), disableOnInteraction: false }, speed: 1000, pagination: { el: '.swiper-pagination', clickable: true } })">
                             <div class="swiper h-full w-full" x-ref="miniSlider">
                                 <div class="swiper-wrapper">
                                     @forelse($service->getMedia('services_gallery') as $media)
