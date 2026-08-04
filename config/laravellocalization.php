@@ -6,7 +6,7 @@ return [
         'ar'          => ['name' => 'Arabic',                 'script' => 'Arab', 'native' => 'العربية', 'regional' => 'ar_AE'],
         'tr'          => ['name' => 'Turkish',                'script' => 'Latn', 'native' => 'Türkçe', 'regional' => 'tr_TR'],
     ],
-    'useAcceptLanguageHeader' => true,
+    'useAcceptLanguageHeader' => false,
     'hideDefaultLocaleInURL' => true,
     'localesOrder' => [],
     'localesMapping' => [],
