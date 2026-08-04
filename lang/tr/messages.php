@@ -73,4 +73,5 @@ return [
     'footer_about' => 'En değerli anlarınızı zarafet ve zamansız bir sanatla ölümsüzleştiriyoruz.',
     'quick_links' => 'Hızlı Bağlantılar',
     'all_rights_reserved' => 'Tüm Hakları Saklıdır',
+    'choose_package' => 'Paketinizi seçin',
 ];

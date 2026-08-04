@@ -74,4 +74,5 @@ return [
     'footer_about' => 'Capturing your most precious moments with elegance and timeless artistry.',
     'quick_links' => 'Quick Links',
     'all_rights_reserved' => 'All Rights Reserved',
+    'choose_package' => 'Choose your package',
 ];

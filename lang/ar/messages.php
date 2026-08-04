@@ -71,7 +71,8 @@ return [
     'select_service' => 'اختر الخدمة',
     'send_message' => 'إرسال الرسالة',
     
-    'footer_about' => 'نوثق أجمل لحظاتك بأناقة وفن يدوم طويلاً.',
+    'footer_about' => 'نوثق أجمل لحظاتكم بأناقة ولمسة فنية خالدة.',
     'quick_links' => 'روابط سريعة',
     'all_rights_reserved' => 'جميع الحقوق محفوظة',
+    'choose_package' => 'اختر الباقة المناسبة',
 ];

@@ -27,7 +27,7 @@
             <!-- Masonry Grid -->
             <div class="masonry-grid">
                 <div id="portfolio-gallery">
-                    @foreach(\App\Models\GalleryItem::where('is_active', true)->latest('shoot_date')->get() as $item)
+                    @foreach(\App\Models\GalleryItem::where('is_active', true)->latest()->get() as $item)
                         @if($media = $item->getFirstMedia('gallery_items_images'))
                             <div class="masonry-item relative group overflow-hidden rounded-lg mb-4" x-show="filter === 'all' || filter === '{{ $item->service_id }}'" x-transition data-aos="zoom-in" data-aos-delay="{{ $loop->index * 50 }}">
                                 <a href="{{ $media->getUrl() }}" 

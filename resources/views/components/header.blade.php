@@ -95,7 +95,7 @@
 
         <!-- Mobile Navigation -->
         <div x-show="mobileMenuOpen" x-cloak
-            class="fixed inset-0 bg-dark z-40 flex flex-col justify-center items-center space-y-6 text-xl text-gray-300"
+            class="fixed inset-0 bg-dark/95 backdrop-blur-xl z-40 flex flex-col items-center pt-32 pb-8 px-6 space-y-6 text-xl text-gray-300 overflow-y-auto"
             x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-4"
             x-transition:enter-end="opacity-100 translate-y-0" x-transition:leave="transition ease-in duration-200"
             x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 translate-y-4">
