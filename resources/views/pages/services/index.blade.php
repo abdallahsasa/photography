@@ -41,9 +41,9 @@
                             <div class="p-8">
                                 <h2 class="text-2xl font-bold text-primary mb-2">{{ $service->title }}</h2>
                                 @if($service->note)
-                                    <div class="mb-4 inline-flex items-center justify-center gap-1.5 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/20">
-                                        <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span>
-                                        <span class="text-[12px] font-bold text-red-500 tracking-wide">{{ $service->note }}</span>
+                                    <div class="mb-5 w-full bg-red-600 text-white p-4 rounded-xl shadow-[0_0_20px_rgba(220,38,38,0.5)] flex items-center justify-center gap-3 border-2 border-red-400">
+                                        <svg class="w-6 h-6 flex-shrink-0 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                                        <p class="text-lg font-black uppercase tracking-widest leading-tight">{{ $service->note }}</p>
                                     </div>
                                 @endif
                                 <p class="text-gray-500 mb-6 line-clamp-3">{{ $service->short_description }}</p>

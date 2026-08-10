@@ -14,9 +14,11 @@
     <div class="container mx-auto px-4 md:px-8 relative z-10 text-center">
         <h1 class="font-serif text-4xl md:text-6xl font-bold mb-4 text-primary" data-aos="fade-down">{{ $service->title }}</h1>
         @if($service->note)
-            <div class="mb-6 inline-flex items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-red-500/10 border border-red-500/20 backdrop-blur-sm" data-aos="fade-up" data-aos-delay="100">
-                <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
-                <span class="text-sm font-bold text-red-500 tracking-wider">{{ $service->note }}</span>
+            <div class="mb-8 flex justify-center" data-aos="fade-up" data-aos-delay="100">
+                <div class="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-red-600 text-white shadow-[0_0_30px_rgba(220,38,38,0.6)] border-2 border-red-400 transform hover:scale-105 transition-transform duration-300">
+                    <svg class="w-8 h-8 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                    <span class="text-xl md:text-2xl font-black uppercase tracking-widest">{{ $service->note }}</span>
+                </div>
             </div>
         @endif
         <p class="text-xl md:text-2xl text-gray-400 max-w-3xl mx-auto" data-aos="fade-up" data-aos-delay="200">{{ $service->short_description }}</p>
@@ -94,9 +96,9 @@
                     <h4 class="text-2xl font-bold text-primary text-center mb-2">{{ $package->title }}</h4>
                     @if($package->note)
                         <div class="flex justify-center mb-6">
-                            <div class="inline-flex items-center justify-center gap-1.5 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/20">
-                                <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span>
-                                <span class="text-[12px] font-bold text-red-500 tracking-wide">{{ $package->note }}</span>
+                            <div class="w-full bg-red-600 border-2 border-red-400 px-4 py-3 rounded-xl shadow-[0_0_20px_rgba(220,38,38,0.4)] flex items-center justify-center gap-2">
+                                <svg class="w-6 h-6 text-white animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                                <span class="text-base font-black text-white uppercase tracking-widest text-center">{{ $package->note }}</span>
                             </div>
                         </div>
                     @else
