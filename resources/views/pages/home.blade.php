@@ -4,14 +4,7 @@
 
 @section('content')
     <!-- Floating Button -->
-    @if(\App\Models\Service::whereHas('packages')->where('is_active', true)->exists())
-        <div class="fixed bottom-24 right-8 rtl:left-8 rtl:left-auto z-50" data-aos="fade-up" data-aos-delay="500">
-            <a href="#pricing-section" class="flex items-center gap-3 bg-gradient-to-r from-accent to-[#D4AF37]/80 text-dark px-6 py-4 rounded-full shadow-[0_0_20px_rgba(212,175,55,0.4)] hover:scale-105 hover:shadow-[0_0_30px_rgba(212,175,55,0.6)] transition-all duration-300 font-bold group">
-                <span class="text-sm uppercase tracking-wider">{{ __('messages.pricing') }}</span>
-                <svg class="w-5 h-5 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
-            </a>
-        </div>
-    @endif
+
 
     <!-- Hero Slider -->
     <div class="relative h-screen min-h-[600px] w-full" x-data="{ swiper: null }"
