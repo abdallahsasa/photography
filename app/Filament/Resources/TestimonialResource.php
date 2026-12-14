@@ -43,7 +43,9 @@ class TestimonialResource extends Resource
                     ->default(5),
                 Forms\Components\SpatieMediaLibraryFileUpload::make('photo')
                     ->collection('testimonials_photos')
-                    ->image(),
+                    ->image()
+                    ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp', 'image/gif'])
+                    ->maxSize(5120),
                 Forms\Components\Toggle::make('is_active')
                     ->default(true)
                     ->required(),

@@ -12,13 +12,13 @@
                 <div class="flex justify-center md:justify-start md:rtl:justify-end space-x-4 rtl:space-x-reverse">
                     @php $settings = \App\Models\WebsiteSetting::first(); @endphp
                     @if($settings?->instagram_link)
-                        <a href="{{ $settings->instagram_link }}" target="_blank" class="hover:text-accent transition-colors">Instagram</a>
+                        <a href="{{ $settings->instagram_link }}" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition-colors">Instagram</a>
                     @endif
                     @if($settings?->facebook_link)
-                        <a href="{{ $settings->facebook_link }}" target="_blank" class="hover:text-accent transition-colors">Facebook</a>
+                        <a href="{{ $settings->facebook_link }}" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition-colors">Facebook</a>
                     @endif
                     @if($settings?->tiktok_link)
-                        <a href="{{ $settings->tiktok_link }}" target="_blank" class="hover:text-accent transition-colors">TikTok</a>
+                        <a href="{{ $settings->tiktok_link }}" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition-colors">TikTok</a>
                     @endif
                 </div>
             </div>

@@ -40,7 +40,7 @@
                         </div>
                         <div>
                             <h4 class="font-bold text-primary text-xl mb-2">WhatsApp</h4>
-                            <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $settings->whatsapp_number) }}" target="_blank" class="text-gray-400 hover:text-[#25D366] transition-colors text-lg" dir="ltr">{{ $settings->whatsapp_number }}</a>
+                            <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $settings->whatsapp_number) }}" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-[#25D366] transition-colors text-lg" dir="ltr">{{ $settings->whatsapp_number }}</a>
                         </div>
                     </div>
                     @endif
@@ -52,7 +52,7 @@
                         </div>
                         <div>
                             <h4 class="font-bold text-primary text-xl mb-2">Instagram</h4>
-                            <a href="{{ $settings->instagram_link }}" target="_blank" class="text-gray-400 hover:text-[#E1306C] transition-colors text-lg" dir="ltr">@<span>{{ explode('.com/', rtrim($settings->instagram_link, '/'))[1] ?? 'Instagram' }}</span></a>
+                            <a href="{{ $settings->instagram_link }}" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-[#E1306C] transition-colors text-lg" dir="ltr">@<span>{{ explode('.com/', rtrim($settings->instagram_link, '/'))[1] ?? 'Instagram' }}</span></a>
                         </div>
                     </div>
                     @endif

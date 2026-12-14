@@ -30,7 +30,13 @@ class GalleryItemResource extends Resource
                     ->relationship('service', 'title')
                     ->searchable()
                     ->preload(),
-                \Filament\Forms\Components\SpatieMediaLibraryFileUpload::make('images')->collection('gallery_items_images')->multiple()->reorderable(),
+                \Filament\Forms\Components\SpatieMediaLibraryFileUpload::make('images')
+                    ->collection('gallery_items_images')
+                    ->image()
+                    ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp', 'image/gif'])
+                    ->maxSize(10240)
+                    ->multiple()
+                    ->reorderable(),
                 Forms\Components\TextInput::make('title')
                     ->required()
                     ->columnSpanFull(),

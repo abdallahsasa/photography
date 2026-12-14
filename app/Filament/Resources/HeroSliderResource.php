@@ -50,6 +50,8 @@ class HeroSliderResource extends Resource
                                 Forms\Components\SpatieMediaLibraryFileUpload::make('image')
                                     ->collection('hero_images')
                                     ->image()
+                                    ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp', 'image/gif'])
+                                    ->maxSize(10240)
                                     ->required(),
                                 Forms\Components\TextInput::make('sort_order')
                                     ->required()

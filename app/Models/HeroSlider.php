@@ -33,6 +33,8 @@ class HeroSlider extends Model implements HasMedia
 
     public function registerMediaCollections(): void
     {
-        $this->addMediaCollection('hero_images')->singleFile();
+        $this->addMediaCollection('hero_images')
+            ->singleFile()
+            ->acceptsMimeTypes(['image/jpeg', 'image/png', 'image/webp', 'image/gif']);
     }
 }

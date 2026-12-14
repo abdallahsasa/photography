@@ -65,17 +65,17 @@
         @if($settings)
             <div class="flex items-center justify-center gap-6">
                 @if($settings->facebook_link)
-                    <a href="{{ $settings->facebook_link }}" target="_blank" class="text-gray-400 hover:text-white transition-colors duration-300 transform hover:scale-110">
+                    <a href="{{ $settings->facebook_link }}" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-white transition-colors duration-300 transform hover:scale-110">
                         <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/></svg>
                     </a>
                 @endif
                 @if($settings->instagram_link)
-                    <a href="{{ $settings->instagram_link }}" target="_blank" class="text-gray-400 hover:text-white transition-colors duration-300 transform hover:scale-110">
+                    <a href="{{ $settings->instagram_link }}" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-white transition-colors duration-300 transform hover:scale-110">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37zM17.5 6.5h.01"/></svg>
                     </a>
                 @endif
                 @if($settings->tiktok_link)
-                    <a href="{{ $settings->tiktok_link }}" target="_blank" class="text-gray-400 hover:text-white transition-colors duration-300 transform hover:scale-110">
+                    <a href="{{ $settings->tiktok_link }}" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-white transition-colors duration-300 transform hover:scale-110">
                         <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.12-3.44-3.17-3.43-5.57.04-3.33 3.11-6.12 6.5-5.67.13.02.27.05.41.08v4.06c-1.04-.43-2.31-.22-3.05.61-.75.82-.76 2.15-.06 2.98.71.86 1.96 1.05 2.93.5.76-.41 1.25-1.18 1.3-2.07.13-2.73.06-5.45.09-8.18-.01-3.23.01-6.46-.02-9.69z"/></svg>
                     </a>
                 @endif

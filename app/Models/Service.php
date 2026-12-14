@@ -62,7 +62,9 @@ class Service extends Model implements HasMedia
 
     public function registerMediaCollections(): void
     {
-        $this->addMediaCollection('services_gallery');
-        $this->addMediaCollection('seo_images')->singleFile();
+        $allowedMimes = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
+
+        $this->addMediaCollection('services_gallery')->acceptsMimeTypes($allowedMimes);
+        $this->addMediaCollection('seo_images')->singleFile()->acceptsMimeTypes($allowedMimes);
     }
 }

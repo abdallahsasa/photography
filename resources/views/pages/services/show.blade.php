@@ -133,7 +133,7 @@
                             : "Hello, I would like to book the package: {$package->title} - {$service->title}";
                         $whatsappUrl = $whatsappNumber ? "https://wa.me/{$whatsappNumber}?text=" . urlencode($message) : '#';
                     @endphp
-                    <a href="{{ $whatsappUrl }}" target="_blank" class="block w-full py-4 px-4 bg-gradient-to-r from-[#25D366] to-[#1DA851] text-white text-center rounded-xl font-bold hover:shadow-lg hover:shadow-[#25D366]/30 transition-all duration-300 flex items-center justify-center gap-2 group">
+                    <a href="{{ $whatsappUrl }}" target="_blank" rel="noopener noreferrer" class="block w-full py-4 px-4 bg-gradient-to-r from-[#25D366] to-[#1DA851] text-white text-center rounded-xl font-bold hover:shadow-lg hover:shadow-[#25D366]/30 transition-all duration-300 flex items-center justify-center gap-2 group">
                         <svg class="w-6 h-6 fill-current group-hover:scale-110 transition-transform" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.513 2.262 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.6.95 2.51 1.411 4.29 1.412 5.51-.001 9.99-4.48 9.993-9.99.002-2.67-1.037-5.18-2.92-7.065C16.03 1.626 13.52 1.002 10.9 1c-5.51.001-9.99 4.48-9.993 9.99-.001 2.015.528 3.99 1.538 5.748l-.997 3.646 3.738-.98z"/></svg>
                         {{ __('messages.book_package') }}
                     </a>

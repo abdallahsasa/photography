@@ -47,7 +47,9 @@ class GalleryItem extends Model implements HasMedia
 
     public function registerMediaCollections(): void
     {
-        $this->addMediaCollection('gallery_items_images');
-        $this->addMediaCollection('seo_images')->singleFile();
+        $allowedMimes = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
+
+        $this->addMediaCollection('gallery_items_images')->acceptsMimeTypes($allowedMimes);
+        $this->addMediaCollection('seo_images')->singleFile()->acceptsMimeTypes($allowedMimes);
     }
 }

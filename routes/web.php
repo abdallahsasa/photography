@@ -17,8 +17,11 @@ Route::group([
     })->name('services.index');
 
     Route::get('/services/{slug}', function ($slug) {
-        $service = \App\Models\Service::where('slug->' . app()->getLocale(), $slug)
-            ->orWhere('slug->en', $slug)
+        $service = \App\Models\Service::where('is_active', true)
+            ->where(function ($query) use ($slug) {
+                $query->where('slug->' . app()->getLocale(), $slug)
+                    ->orWhere('slug->en', $slug);
+            })
             ->firstOrFail();
         return view('pages.services.show', compact('service'));
     })->name('services.show');
@@ -46,10 +49,10 @@ Route::group([
             'email' => 'nullable|email|max:255',
             'service_id' => 'nullable|exists:services,id',
             'event_date' => 'nullable|date',
-            'message' => 'required|string',
+            'message' => 'required|string|max:5000',
         ]);
         
         \App\Models\ContactMessage::create($validated);
         return back()->with('success', __('messages.contact_success'));
-    })->name('contact.submit');
+    })->middleware('throttle:5,1')->name('contact.submit');
 });

@@ -36,6 +36,8 @@ class Testimonial extends Model implements HasMedia
 
     public function registerMediaCollections(): void
     {
-        $this->addMediaCollection('testimonials_photos')->singleFile();
+        $this->addMediaCollection('testimonials_photos')
+            ->singleFile()
+            ->acceptsMimeTypes(['image/jpeg', 'image/png', 'image/webp', 'image/gif']);
     }
 }

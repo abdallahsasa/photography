@@ -36,17 +36,17 @@
                     </a>
                 @endif
                 @if($settings?->facebook_link)
-                    <a href="{{ $settings->facebook_link }}" target="_blank" class="hover:text-accent transition-colors text-gray-500" title="Facebook">
+                    <a href="{{ $settings->facebook_link }}" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition-colors text-gray-500" title="Facebook">
                         <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/></svg>
                     </a>
                 @endif
                 @if($settings?->instagram_link)
-                    <a href="{{ $settings->instagram_link }}" target="_blank" class="hover:text-accent transition-colors text-gray-500" title="Instagram">
+                    <a href="{{ $settings->instagram_link }}" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition-colors text-gray-500" title="Instagram">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37zM17.5 6.5h.01"/></svg>
                     </a>
                 @endif
                 @if($settings?->whatsapp_number)
-                    <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $settings->whatsapp_number) }}" target="_blank" class="hover:text-accent transition-colors text-gray-500" title="WhatsApp">
+                    <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $settings->whatsapp_number) }}" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition-colors text-gray-500" title="WhatsApp">
                         <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.513 2.262 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.6.95 2.51 1.411 4.29 1.412 5.51-.001 9.99-4.48 9.993-9.99.002-2.67-1.037-5.18-2.92-7.065C16.03 1.626 13.52 1.002 10.9 1c-5.51.001-9.99 4.48-9.993 9.99-.001 2.015.528 3.99 1.538 5.748l-.997 3.646 3.738-.98z"/></svg>
                     </a>
                 @endif

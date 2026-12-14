@@ -53,7 +53,9 @@ class WebsiteSettingResource extends Resource
                             ->schema([
                                 Forms\Components\SpatieMediaLibraryFileUpload::make('logo')
                                     ->collection('logo')
-                                    ->image(),
+                                    ->image()
+                                    ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp', 'image/gif'])
+                                    ->maxSize(5120),
                             ]),
                         Forms\Components\Section::make('Social Links')
                             ->schema([

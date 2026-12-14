@@ -40,7 +40,13 @@ class ServiceResource extends Resource
                     ->columnSpanFull(),
                 Forms\Components\Textarea::make('description')
                     ->columnSpanFull(),
-                \Filament\Forms\Components\SpatieMediaLibraryFileUpload::make('gallery')->collection('services_gallery')->multiple()->reorderable(),
+                \Filament\Forms\Components\SpatieMediaLibraryFileUpload::make('gallery')
+                    ->collection('services_gallery')
+                    ->image()
+                    ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp', 'image/gif'])
+                    ->maxSize(10240)
+                    ->multiple()
+                    ->reorderable(),
                 Forms\Components\TextInput::make('starting_price')
                     ->numeric(),
                 Forms\Components\Toggle::make('is_active')

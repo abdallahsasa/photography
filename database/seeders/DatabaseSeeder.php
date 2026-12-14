@@ -13,6 +13,7 @@ use App\Models\WebsiteSetting;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str;
 
 class DatabaseSeeder extends Seeder
 {
@@ -39,12 +40,19 @@ class DatabaseSeeder extends Seeder
         WebsiteSetting::query()->delete();
         HeroSlider::query()->delete();
 
-        // Seed Admin User
+        // Seed Admin User (never use a hardcoded default password)
+        $adminEmail = env('ADMIN_EMAIL', 'admin@example.com');
+        $adminPassword = env('ADMIN_PASSWORD') ?: Str::password(24);
+
         User::create([
-            'name' => 'Admin Alaa Sasa',
-            'email' => 'Alaa.sasa1@gmail.com',
-            'password' => Hash::make('password'),
+            'name' => env('ADMIN_NAME', 'Admin'),
+            'email' => $adminEmail,
+            'password' => Hash::make($adminPassword),
         ]);
+
+        if (! env('ADMIN_PASSWORD') && $this->command) {
+            $this->command->warn("Generated random admin password for {$adminEmail}: {$adminPassword}");
+        }
 
         // Settings
         WebsiteSetting::create([

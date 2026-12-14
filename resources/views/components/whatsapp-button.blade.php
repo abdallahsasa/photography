@@ -3,7 +3,7 @@
 @endphp
 
 @if($whatsapp)
-<a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $whatsapp) }}" target="_blank" 
+<a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $whatsapp) }}" target="_blank" rel="noopener noreferrer" 
    class="fixed bottom-6 right-6 rtl:right-auto rtl:left-6 z-50 bg-[#25D366] text-white p-3 rounded-full shadow-lg hover:shadow-xl hover:scale-110 transition-all duration-300 group"
    aria-label="Contact us on WhatsApp">
     <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
