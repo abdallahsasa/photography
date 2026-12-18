@@ -19,6 +19,10 @@ return Application::configure(basePath: dirname(__DIR__))
             'localeViewPath'          => \Mcamara\LaravelLocalization\Middleware\LaravelLocalizationViewPath::class,
         ]);
         
+        $middleware->encryptCookies(except: [
+            \App\Services\CurrencyService::COOKIE_NAME,
+        ]);
+
         $middleware->append(\App\Http\Middleware\SecurityHeaders::class);
 
         $middleware->web(append: [
@@ -26,5 +30,19 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
-        //
+        $exceptions->context(function () {
+            if (app()->runningInConsole()) {
+                return [];
+            }
+
+            $request = request();
+
+            return [
+                'url' => $request->fullUrl(),
+                'method' => $request->method(),
+                'ip' => $request->ip(),
+                'user_id' => $request->user()?->id,
+                'user_agent' => $request->userAgent(),
+            ];
+        });
     })->create();

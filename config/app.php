@@ -123,4 +123,6 @@ return [
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
 
+    'christmas_effect' => filter_var(env('CHRISTMAS_EFFECT', true), FILTER_VALIDATE_BOOL),
+
 ];

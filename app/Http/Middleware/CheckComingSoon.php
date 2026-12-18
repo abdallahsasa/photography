@@ -6,6 +6,7 @@ use Closure;
 use Illuminate\Http\Request;
 use App\Models\WebsiteSetting;
 use Symfony\Component\HttpFoundation\Response;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Schema;
 
 class CheckComingSoon
@@ -31,7 +32,11 @@ class CheckComingSoon
                 }
             }
         } catch (\Exception $e) {
-            // Silently ignore DB errors (e.g. table not found before migration)
+            Log::error('CheckComingSoon middleware failed', [
+                'message' => $e->getMessage(),
+                'url' => $request->fullUrl(),
+                'ip' => $request->ip(),
+            ]);
         }
 
         return $next($request);

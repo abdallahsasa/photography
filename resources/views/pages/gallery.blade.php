@@ -1,54 +1,166 @@
 @extends('layouts.app')
 
-@section('title', __('messages.gallery') . ' - ' . (\App\Models\WebsiteSetting::first()->site_name ?? config('app.name')))
+@php
+    $settings = $siteSettings ?? \App\Models\WebsiteSetting::first();
+    $bookingService = app(\App\Services\BookingInquiryService::class);
+
+    $galleryItems = \App\Models\GalleryItem::with(['media', 'service'])
+        ->where('is_active', true)
+        ->latest()
+        ->get()
+        ->filter(fn ($item) => $item->getFirstMedia('gallery_items_images') !== null)
+        ->values();
+
+    $activeServiceIds = $galleryItems->pluck('service_id')->filter()->unique()->all();
+    $categories = \App\Models\Service::where('is_active', true)
+        ->whereIn('id', $activeServiceIds)
+        ->orderBy('sort_order')
+        ->get();
+
+    $itemsPayload = $galleryItems->map(function ($item) use ($bookingService) {
+        $media = $item->getFirstMedia('gallery_items_images');
+        return [
+            'id' => $item->id,
+            'serviceId' => $item->service_id ? (string) $item->service_id : 'none',
+            'serviceTitle' => $item->service?->title ?? '',
+            'title' => $item->title,
+            'location' => $item->location ?? '',
+            'thumb' => \App\Support\MediaHelper::url($media, 'thumb'),
+            'full' => \App\Support\MediaHelper::url($media, 'fullscreen'),
+            'bookUrl' => $bookingService->buildSimilarSessionUrl($item->service, $item->title),
+        ];
+    })->values()->all();
+@endphp
+
+@section('title', __('messages.gallery') . ' - ' . ($settings->site_name ?? config('app.name')))
 
 @section('content')
-<div class="bg-dark pt-[7em] pb-20 min-h-screen">
-    <div class="container mx-auto px-4 md:px-8">
-        <div class="text-center mb-12" data-aos="fade-down">
-            <h1 class="font-serif text-4xl md:text-5xl font-bold text-primary mb-4">{{ __('messages.our_portfolio') }}</h1>
-            <div class="w-24 h-1 bg-accent mx-auto mb-8"></div>
-            <p class="text-gray-500 max-w-2xl mx-auto">{{ __('messages.portfolio_description') }}</p>
+<div class="bg-dark py-10 md:py-16 min-h-screen">
+    <div class="container-editorial">
+        <div class="text-center max-w-2xl mx-auto mb-8 md:mb-12">
+            <h1 class="heading-section font-serif font-bold text-primary mb-3">{{ __('messages.our_portfolio') }}</h1>
+            <div class="w-16 h-0.5 bg-accent mx-auto mb-4"></div>
+            <p class="text-gray-400">{{ __('messages.portfolio_description') }}</p>
         </div>
 
-        <div x-data="{ filter: 'all' }">
-            <!-- Filters -->
-            <div class="flex flex-wrap justify-center gap-4 mb-12" data-aos="fade-up">
-                <button @click="filter = 'all'" :class="{ 'bg-accent text-dark': filter === 'all', 'bg-card text-gray-400 hover:text-accent': filter !== 'all' }" class="px-6 py-2 rounded-full border border-white/10 transition-colors shadow-sm font-medium">
+        <div
+            x-data="{
+                filter: 'all',
+                limit: 12,
+                items: @js($itemsPayload),
+                get filtered() {
+                    return this.filter === 'all'
+                        ? this.items
+                        : this.items.filter(i => i.serviceId === this.filter);
+                },
+                get visibleItems() {
+                    return this.filtered.slice(0, this.limit);
+                },
+                setFilter(val) {
+                    this.filter = val;
+                    this.limit = 12;
+                },
+                loadMore() {
+                    this.limit += 12;
+                },
+                openLightbox(index) {
+                    const slides = this.filtered.map(item => ({
+                        src: item.full,
+                        caption: item.title + (item.serviceTitle ? ' — ' + item.serviceTitle : ''),
+                    }));
+                    if (window.Fancybox && slides.length) {
+                        window.Fancybox.show(slides, {
+                            startIndex: index,
+                            Toolbar: {
+                                display: {
+                                    left: ['infobar'],
+                                    middle: ['zoomIn', 'zoomOut', 'toggle1to1'],
+                                    right: ['thumbs', 'close'],
+                                },
+                            },
+                            on: {
+                                init: () => $store.ui && $store.ui.pushOverlay(),
+                                destroy: () => $store.ui && $store.ui.popOverlay(),
+                            },
+                        });
+                    }
+                }
+            }"
+        >
+            <!-- Horizontally Scrollable Filter Chips (Mobile-First & RTL-Aware) -->
+            <div class="flex items-center md:justify-center gap-2.5 overflow-x-auto no-scrollbar pb-3 mb-8 -mx-4 px-4 sm:mx-0 sm:px-0" role="tablist" aria-label="{{ __('messages.our_portfolio') }}">
+                <button
+                    type="button"
+                    role="tab"
+                    :aria-selected="filter === 'all' ? 'true' : 'false'"
+                    @click="setFilter('all')"
+                    :class="filter === 'all' ? 'bg-accent text-dark border-accent font-semibold' : 'bg-card text-gray-300 border-white/10 hover:border-accent/50 hover:text-accent'"
+                    class="min-h-[44px] px-5 py-2 rounded-full border text-sm whitespace-nowrap shrink-0 transition-colors"
+                >
                     {{ __('messages.all') }}
                 </button>
-                @foreach(\App\Models\Service::where('is_active', true)->orderBy('sort_order')->get() as $service)
-                    <button @click="filter = '{{ $service->id }}'" :class="{ 'bg-accent text-dark': filter === '{{ $service->id }}', 'bg-card text-gray-400 hover:text-accent': filter !== '{{ $service->id }}' }" class="px-6 py-2 rounded-full border border-white/10 transition-colors shadow-sm font-medium">
-                        {{ $service->title }}
+                @foreach($categories as $category)
+                    <button
+                        type="button"
+                        role="tab"
+                        :aria-selected="filter === '{{ $category->id }}' ? 'true' : 'false'"
+                        @click="setFilter('{{ $category->id }}')"
+                        :class="filter === '{{ $category->id }}' ? 'bg-accent text-dark border-accent font-semibold' : 'bg-card text-gray-300 border-white/10 hover:border-accent/50 hover:text-accent'"
+                        class="min-h-[44px] px-5 py-2 rounded-full border text-sm whitespace-nowrap shrink-0 transition-colors"
+                    >
+                        {{ $category->title }}
                     </button>
                 @endforeach
             </div>
 
-            <!-- Masonry Grid -->
-            <div class="masonry-grid">
-                <div id="portfolio-gallery">
-                    @foreach(\App\Models\GalleryItem::where('is_active', true)->latest()->get() as $item)
-                        @if($media = $item->getFirstMedia('gallery_items_images'))
-                            <div class="masonry-item relative group overflow-hidden rounded-lg mb-4" x-show="filter === 'all' || filter === '{{ $item->service_id }}'" x-transition data-aos="zoom-in" data-aos-delay="{{ $loop->index * 50 }}">
-                                <a href="{{ $media->getUrl() }}" 
-                                   data-fancybox="portfolio-gallery" 
-                                   data-caption="{{ $item->title }}" 
-                                   class="block w-full h-full">
-                                    <img src="{{ $media->getUrl() }}" alt="{{ $item->title }}" class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy" />
-                                    <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center flex-col text-white p-4">
-                                        <h4 class="font-bold text-lg text-center">{{ $item->title }}</h4>
-                                        @if($item->location)
-                                            <p class="text-sm mt-1 flex items-center"><svg class="w-4 h-4 mr-1 rtl:ml-1 rtl:mr-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>{{ $item->location }}</p>
-                                        @endif
-                                        @if($item->service)
-                                            <span class="text-sm text-accent mt-2 uppercase tracking-widest">{{ $item->service->title }}</span>
-                                        @endif
-                                    </div>
-                                </a>
-                            </div>
-                        @endif
-                    @endforeach
+            <!-- Masonry Portfolio Grid -->
+            <template x-if="visibleItems.length > 0">
+                <div class="masonry-grid">
+                    <template x-for="(item, idx) in visibleItems" :key="item.id">
+                        <figure class="masonry-item relative group overflow-hidden rounded-xl bg-surface border border-white/5">
+                            <button
+                                type="button"
+                                @click="openLightbox(idx)"
+                                class="block w-full text-start focus:outline-none"
+                                :aria-label="item.title"
+                            >
+                                <img
+                                    :src="item.thumb"
+                                    :alt="item.title"
+                                    class="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                                    loading="lazy"
+                                    decoding="async"
+                                >
+                            </button>
+                            <figcaption class="p-3 bg-card/95 border-t border-white/5 space-y-1.5">
+                                <p class="text-xs sm:text-sm font-semibold text-primary leading-snug line-clamp-1" x-text="item.title"></p>
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-[11px] text-gray-400 truncate" x-text="item.serviceTitle || item.location"></span>
+                                    <a
+                                        :href="item.bookUrl"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="text-[11px] font-medium text-accent hover:underline whitespace-nowrap shrink-0"
+                                    >
+                                        {{ __('messages.book_similar_session') }}
+                                    </a>
+                                </div>
+                            </figcaption>
+                        </figure>
+                    </template>
                 </div>
+            </template>
+
+            <!-- Empty State -->
+            <template x-if="visibleItems.length === 0">
+                <p class="text-center text-gray-400 py-16">{{ __('messages.no_photos_in_category') }}</p>
+            </template>
+
+            <!-- Load More Button -->
+            <div x-show="filtered.length > visibleItems.length" x-cloak class="text-center mt-10">
+                <button type="button" @click="loadMore()" class="btn-secondary">
+                    {{ __('messages.load_more') }}
+                </button>
             </div>
         </div>
     </div>

@@ -5,6 +5,7 @@ namespace App\Filament\Resources;
 use App\Filament\Resources\ServiceResource\Pages;
 use App\Filament\Resources\ServiceResource\RelationManagers;
 use App\Models\Service;
+use App\Services\CurrencyService;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
@@ -48,7 +49,13 @@ class ServiceResource extends Resource
                     ->multiple()
                     ->reorderable(),
                 Forms\Components\TextInput::make('starting_price')
-                    ->numeric(),
+                    ->label('Starting Price (New SYP)')
+                    ->numeric()
+                    ->minValue(0)
+                    ->step('0.01')
+                    ->helperText('Enter the price in New Syrian Pounds (stored internally in Old SYP). Leave empty to automatically use the lowest package price.')
+                    ->formatStateUsing(fn ($state) => app(CurrencyService::class)->oldToNewInput($state))
+                    ->dehydrateStateUsing(fn ($state) => app(CurrencyService::class)->newToOld($state)),
                 Forms\Components\Toggle::make('is_active')
                     ->required(),
                 Forms\Components\TextInput::make('sort_order')
@@ -73,7 +80,9 @@ class ServiceResource extends Resource
                     ->searchable()
                     ->sortable(),
                 Tables\Columns\TextColumn::make('starting_price')
-                    ->numeric()
+                    ->label('Starting Price (New SYP)')
+                    ->formatStateUsing(fn ($state) => app(CurrencyService::class)->formatFromOld($state, CurrencyService::SYP_NEW))
+                    ->placeholder('—')
                     ->sortable(),
                 Tables\Columns\IconColumn::make('is_active')
                     ->boolean()

@@ -40,4 +40,16 @@ class ServicePackage extends Model
     {
         return $this->belongsTo(Service::class);
     }
+
+    public function addons()
+    {
+        return $this->belongsToMany(PackageAddon::class, 'package_addon_service_package')
+            ->withTimestamps()
+            ->orderBy('sort_order');
+    }
+
+    public function activeAddons()
+    {
+        return $this->addons()->where('package_addons.is_active', true);
+    }
 }

@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
+use Spatie\MediaLibrary\MediaCollections\Models\Media;
 use Spatie\Translatable\HasTranslations;
 
 class GalleryItem extends Model implements HasMedia
@@ -51,5 +52,26 @@ class GalleryItem extends Model implements HasMedia
 
         $this->addMediaCollection('gallery_items_images')->acceptsMimeTypes($allowedMimes);
         $this->addMediaCollection('seo_images')->singleFile()->acceptsMimeTypes($allowedMimes);
+    }
+
+    public function registerMediaConversions(?Media $media = null): void
+    {
+        $this->addMediaConversion('thumb')
+            ->width(500)
+            ->format('webp')
+            ->quality(82)
+            ->performOnCollections('gallery_items_images');
+
+        $this->addMediaConversion('preview')
+            ->width(1000)
+            ->format('webp')
+            ->quality(84)
+            ->performOnCollections('gallery_items_images');
+
+        $this->addMediaConversion('fullscreen')
+            ->width(1800)
+            ->format('webp')
+            ->quality(88)
+            ->performOnCollections('gallery_items_images');
     }
 }

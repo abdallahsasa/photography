@@ -1,54 +1,95 @@
 @extends('layouts.app')
 
-@section('title', __('messages.about') . ' - ' . (\App\Models\WebsiteSetting::first()->site_name ?? config('app.name')))
+@php
+    $settings = $siteSettings ?? \App\Models\WebsiteSetting::first();
+    $portraitMedia = $settings?->getFirstMedia('portrait') ?? $settings?->getFirstMedia('logo');
+    $portraitUrl = $portraitMedia
+        ? \App\Support\MediaHelper::url($portraitMedia, $portraitMedia->collection_name === 'portrait' ? 'portrait_web' : '')
+        : (file_exists(public_path('images/logo.png')) ? asset('images/logo.png') : null);
+    $services = \App\Models\Service::where('is_active', true)->orderBy('sort_order')->get();
+    $selectedPortfolio = \App\Models\GalleryItem::with('media')->where('is_active', true)->where('is_featured', true)->take(4)->get();
+    $cleanWa = preg_replace('/[^0-9]/', '', (string) ($settings?->whatsapp_number ?? ''));
+@endphp
+
+@section('title', __('messages.about') . ' - ' . ($settings->site_name ?? config('app.name')))
 
 @section('content')
-<div class="bg-dark pt-[7em] pb-20 min-h-screen">
-    <div class="container mx-auto px-4 md:px-8">
-        <div class="flex flex-col lg:flex-row items-center lg:items-start gap-16">
-            <!-- Left: Image (Placeholder or logo for now) -->
-            <div class="w-full lg:w-1/2" data-aos="fade-right">
-                <div class="relative rounded-2xl overflow-hidden shadow-2xl aspect-[4/5] bg-surface flex items-center justify-center">
-                    @php $settings = \App\Models\WebsiteSetting::first(); @endphp
-                    @if($settings && $settings->hasMedia('logo'))
-                        <img src="{{ $settings->getFirstMediaUrl('logo') }}" alt="About Us" class="w-full h-full object-cover">
+<div class="bg-dark py-10 md:py-16 min-h-screen">
+    <div class="container-editorial space-y-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            <!-- Photographer Portrait -->
+            <div class="lg:col-span-5">
+                <div class="relative rounded-2xl overflow-hidden bg-surface border border-white/10 aspect-[4/5] flex items-center justify-center">
+                    @if($portraitUrl)
+                        <img src="{{ $portraitUrl }}" alt="{{ $settings->site_name ?? config('app.name') }}" class="w-full h-full object-cover object-top" fetchpriority="high" decoding="async">
                     @else
-                        <!-- Decorative elegant placeholder -->
-                        <div class="absolute inset-0 bg-gradient-to-tr from-neutral-900 to-neutral-800"></div>
-                        <div class="absolute inset-0 flex items-center justify-center border-8 border-white/5 m-8">
-                            <span class="font-serif text-4xl text-gray-600">Photography</span>
-                        </div>
+                        <span class="font-serif text-3xl text-gray-500">{{ $settings->site_name ?? config('app.name') }}</span>
                     @endif
                 </div>
             </div>
 
-            <!-- Right: Content -->
-            <div class="w-full lg:w-1/2 pt-8 lg:pt-16" data-aos="fade-left">
-                <h1 class="font-serif text-4xl md:text-5xl font-bold text-primary mb-6">{{ __('messages.about_us') }}</h1>
-                <div class="w-20 h-1 bg-accent mb-8"></div>
-                
-                <div class="prose prose-lg text-gray-400 mb-10 leading-relaxed space-y-6">
+            <!-- Editorial Introduction -->
+            <div class="lg:col-span-7 space-y-6">
+                @if($settings?->address)
+                    <p class="text-sm font-medium text-accent">{{ $settings->address }}</p>
+                @endif
+
+                <h1 class="heading-section font-serif font-bold text-primary">{{ __('messages.about_us') }}</h1>
+                <div class="w-16 h-0.5 bg-accent"></div>
+
+                <div class="text-gray-300 text-base sm:text-lg leading-relaxed space-y-4">
                     <p>{{ __('messages.about_p1') }}</p>
                     <p>{{ __('messages.about_p2') }}</p>
                     <p>{{ __('messages.about_p3') }}</p>
                 </div>
 
-                <div class="grid grid-cols-2 gap-8 mb-12">
-                    <div class="border-l-4 border-accent pl-4 rtl:pl-0 rtl:border-l-0 rtl:border-r-4 rtl:pr-4">
-                        <span class="block text-4xl font-bold text-primary mb-1">10+</span>
-                        <span class="text-sm text-gray-500 uppercase tracking-wider">{{ __('messages.years_experience') }}</span>
+                @if($services->isNotEmpty())
+                    <div class="pt-2">
+                        <p class="text-xs uppercase tracking-wider text-gray-500 mb-3">{{ __('messages.our_services') }}</p>
+                        <div class="flex flex-wrap gap-2">
+                            @foreach($services as $service)
+                                <a href="{{ route('services.show', $service->slug) }}" class="px-4 py-2 rounded-full bg-card border border-white/10 text-sm text-gray-200 hover:border-accent hover:text-accent transition-colors">
+                                    {{ $service->title }}
+                                </a>
+                            @endforeach
+                        </div>
                     </div>
-                    <div class="border-l-4 border-accent pl-4 rtl:pl-0 rtl:border-l-0 rtl:border-r-4 rtl:pr-4">
-                        <span class="block text-4xl font-bold text-primary mb-1">500+</span>
-                        <span class="text-sm text-gray-500 uppercase tracking-wider">{{ __('messages.happy_clients') }}</span>
-                    </div>
-                </div>
+                @endif
 
-                <a href="{{ route('contact') }}" class="inline-block bg-accent text-dark px-10 py-4 rounded-full text-lg font-bold hover:bg-primary transition-colors duration-300 shadow-lg">
-                    {{ __('messages.lets_work_together') }}
-                </a>
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-4">
+                    @if($cleanWa)
+                        <a href="https://wa.me/{{ $cleanWa }}" target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
+                            {{ __('messages.book_via_whatsapp') }}
+                        </a>
+                    @endif
+                    <a href="{{ route('pricing') }}" class="btn-primary">
+                        {{ __('messages.packages_and_pricing') }}
+                    </a>
+                </div>
             </div>
         </div>
+
+        <!-- Selected Portfolio Preview -->
+        @if($selectedPortfolio->isNotEmpty())
+            <section>
+                <div class="flex items-end justify-between gap-4 mb-6">
+                    <div>
+                        <h2 class="text-2xl font-serif font-bold text-primary">{{ __('messages.featured_gallery') }}</h2>
+                        <div class="w-12 h-0.5 bg-accent mt-2"></div>
+                    </div>
+                    <a href="{{ route('gallery') }}" class="text-sm text-accent hover:underline">{{ __('messages.view_full_gallery') }}</a>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+                    @foreach($selectedPortfolio as $item)
+                        @if($media = $item->getFirstMedia('gallery_items_images'))
+                            <a href="{{ \App\Support\MediaHelper::url($media, 'fullscreen') }}" data-fancybox="about-gallery" data-caption="{{ $item->title }}" class="block aspect-[4/5] rounded-xl overflow-hidden bg-surface">
+                                <img src="{{ \App\Support\MediaHelper::url($media, 'thumb') }}" alt="{{ $item->title }}" class="w-full h-full object-cover" loading="lazy" decoding="async">
+                            </a>
+                        @endif
+                    @endforeach
+                </div>
+            </section>
+        @endif
     </div>
 </div>
 @endsection

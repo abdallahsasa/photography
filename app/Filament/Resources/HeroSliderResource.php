@@ -48,10 +48,31 @@ class HeroSliderResource extends Resource
                         Forms\Components\Section::make('Image & Settings')
                             ->schema([
                                 Forms\Components\SpatieMediaLibraryFileUpload::make('image')
+                                    ->label('Desktop Image')
                                     ->collection('hero_images')
                                     ->image()
                                     ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp', 'image/gif'])
                                     ->maxSize(10240)
+                                    ->required(),
+                                Forms\Components\SpatieMediaLibraryFileUpload::make('mobile_image')
+                                    ->label('Mobile Image (Optional)')
+                                    ->helperText('Portrait-oriented photo for mobile screens. Falls back to the desktop image if left empty.')
+                                    ->collection('hero_images_mobile')
+                                    ->image()
+                                    ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp', 'image/gif'])
+                                    ->maxSize(10240),
+                                Forms\Components\Select::make('focal_point')
+                                    ->label('Image Focal Point')
+                                    ->helperText('Protects faces and subjects from cropping on different screen ratios.')
+                                    ->options([
+                                        'center' => 'Center (Default)',
+                                        'top' => 'Top (Best for portraits)',
+                                        'top-center' => 'Upper Center (20% from top)',
+                                        'bottom' => 'Bottom',
+                                        'left' => 'Left',
+                                        'right' => 'Right',
+                                    ])
+                                    ->default('center')
                                     ->required(),
                                 Forms\Components\TextInput::make('sort_order')
                                     ->required()

@@ -5,6 +5,7 @@ namespace App\Filament\Resources;
 use App\Filament\Resources\ServicePackageResource\Pages;
 use App\Filament\Resources\ServicePackageResource\RelationManagers;
 use App\Models\ServicePackage;
+use App\Services\CurrencyService;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
@@ -38,7 +39,13 @@ class ServicePackageResource extends Resource
                     ->hint('A short highlighted note under the package title')
                     ->columnSpanFull(),
                 Forms\Components\TextInput::make('price')
+                    ->label('Price (New SYP)')
                     ->numeric()
+                    ->minValue(0)
+                    ->step('0.01')
+                    ->helperText('Enter the price in New Syrian Pounds. It is stored internally in Old SYP automatically.')
+                    ->formatStateUsing(fn ($state) => app(CurrencyService::class)->oldToNewInput($state))
+                    ->dehydrateStateUsing(fn ($state) => app(CurrencyService::class)->newToOld($state))
                     ->required(),
                 Forms\Components\TextInput::make('duration')
                     ->placeholder('e.g. 1 Hour, 3 Corners')
@@ -51,6 +58,14 @@ class ServicePackageResource extends Resource
                     ->maxLength(255),
                 Forms\Components\TagsInput::make('features')
                     ->placeholder('Add a feature and press Enter')
+                    ->columnSpanFull(),
+                Forms\Components\Select::make('addons')
+                    ->label('Optional Add-ons')
+                    ->relationship('addons', 'name')
+                    ->multiple()
+                    ->preload()
+                    ->searchable()
+                    ->helperText('Assign structured optional add-ons that visitors can select in the WhatsApp booking sheet.')
                     ->columnSpanFull(),
                 Forms\Components\Toggle::make('is_featured')
                     ->required(),
@@ -72,7 +87,9 @@ class ServicePackageResource extends Resource
                     ->searchable()
                     ->sortable(),
                 Tables\Columns\TextColumn::make('price')
-                    ->numeric()
+                    ->label('Price (New SYP)')
+                    ->formatStateUsing(fn ($state) => app(CurrencyService::class)->formatFromOld($state, CurrencyService::SYP_NEW))
+                    ->placeholder('—')
                     ->sortable(),
                 Tables\Columns\TextColumn::make('edited_photos_count')
                     ->numeric()
