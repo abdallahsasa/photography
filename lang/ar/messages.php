@@ -142,6 +142,7 @@ return [
     'mobile_navigation' => 'التنقل السريع',
     'select_language' => 'اختر اللغة',
     'nav_home' => 'الرئيسية',
+    'nav_services' => 'الخدمات',
     'nav_portfolio' => 'الأعمال',
     'nav_pricing' => 'الأسعار',
     'nav_book' => 'احجز',

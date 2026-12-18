@@ -142,6 +142,7 @@ return [
     'mobile_navigation' => 'Quick navigation',
     'select_language' => 'Select language',
     'nav_home' => 'Home',
+    'nav_services' => 'Services',
     'nav_portfolio' => 'Portfolio',
     'nav_pricing' => 'Pricing',
     'nav_book' => 'Book',

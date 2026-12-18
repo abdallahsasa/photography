@@ -142,6 +142,7 @@ return [
     'mobile_navigation' => 'Hızlı navigasyon',
     'select_language' => 'Dil seçin',
     'nav_home' => 'Ana Sayfa',
+    'nav_services' => 'Hizmetler',
     'nav_portfolio' => 'Portfolyo',
     'nav_pricing' => 'Fiyatlar',
     'nav_book' => 'Rezervasyon',
