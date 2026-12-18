@@ -1,6 +1,11 @@
 <?php
 
 return [
+    'selected_work' => 'أعمال مختارة',
+    'see_all' => 'عرض الكل',
+    'prev_photo' => 'الصورة السابقة',
+    'next_photo' => 'الصورة التالية',
+    'behind_lens_home' => 'خلف العدسة',
     'home' => 'الرئيسية',
     'services' => 'الخدمات',
     'gallery' => 'معرض الصور',
@@ -142,7 +147,7 @@ return [
     'mobile_navigation' => 'التنقل السريع',
     'select_language' => 'اختر اللغة',
     'nav_home' => 'الرئيسية',
-    'nav_services' => 'الخدمات',
+    'nav_services' => 'خدماتنا',
     'nav_portfolio' => 'الأعمال',
     'nav_pricing' => 'الأسعار',
     'nav_book' => 'احجز',

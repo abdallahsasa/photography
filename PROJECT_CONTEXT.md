@@ -212,6 +212,7 @@ php artisan view:cache
 
 | Feature | Primary Files |
 | :--- | :--- |
+| Editorial homepage | `resources/views/pages/home.blade.php` (first active hero, manual Swiper/Fancybox, first four ordered services, portrait, testimonials and booking). Shared language menu in `components/language-menu.blade.php`. FAQs in `pages/partials/faq.blade.php` on pricing and contact. |
 | Multi-currency core conversion | `app/Services/CurrencyService.php`, `app/Providers/AppServiceProvider.php` |
 | Automatic exchange rate provider | `app/Contracts/ExchangeRateProviderInterface.php`, `app/Services/ExchangeRateProviders/LiraScopeProvider.php`, `app/Data/ExchangeRateQuote.php`, `app/Exceptions/ExchangeRateFetchException.php`, `config/services.php` |
 | Exchange rate orchestration & locking | `app/Services/ExchangeRateService.php`, `app/Models/WebsiteSetting.php` |
@@ -231,6 +232,7 @@ php artisan view:cache
 ## 10. Development Changelog
 
 - **2026-12-18 (Mobile Bottom Nav Services Tab):** Added Services (`nav_services`) to `resources/views/components/bottom-nav.blade.php` (`grid-cols-5`: Home, Services, Portfolio, Pricing, Book) with AR/EN/TR translations.
+- **2026-12-18 (Editorial homepage)** Replaced the seasonal homepage, camera and package sections with a single cover, selected work slider, compact grid and photo CTA. Five bottom destinations including Services. The hero displays the configured address and subtitle with gallery and services links. Missing service covers fall back to the latest active matching gallery image, then the brand mark. No database changes.
 - **2026-12-18 (Compact Hero & Christmas 2026 Effect):** Shortened homepage hero (`min-h-[52svh]` mobile / `62svh` desktop, `max-h-[640px]`) and added luxury gold/white CSS snowfall (`christmas-effect.blade.php`) + localized Holiday 2026 hero badge toggled via `CHRISTMAS_EFFECT` (`config/app.php`).
 - **2026-12-18 (Mobile-First UI/UX, Add-ons, Smart WhatsApp Booking & Performance):** Added CSS design tokens, safe-area & reduced-motion support, fixed mobile bottom nav (`bottom-nav.blade.php`), accessible mobile drawer (`header.blade.php`), Hero mobile image + focal point (`HeroSliderResource`), structured `PackageAddon` model/resource/extractor command, authoritative `BookingInquiryService` + `POST /booking/whatsapp-url` + `booking-sheet.blade.php`, reusable `package-card.blade.php` (eliminated mobile `scale-105` overflow), 2-column mobile masonry portfolio with category-scoped Fancybox + Load More + "Book a similar session", compact mobile Camera Assembly + rAF/IntersectionObserver desktop animation, responsive WebP Spatie conversions + `MediaHelper`, request-cached `$siteSettings` View composer, removed render-blocking AOS CDN, verified JSON-LD + `hreflang` SEO, removed unverified About stats, and added `MobileUxAndBookingTest` (`26/26` total tests passing, `264` assertions).
 - **2026-12-18 (Footer Credit):** Added localized `made_by` credit (`threedigitsoftware`) to `resources/views/components/footer.blade.php` and AR/EN/TR language files.

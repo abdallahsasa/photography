@@ -1,7 +1,7 @@
 @php $settings = $siteSettings ?? \App\Models\WebsiteSetting::first(); @endphp
-<footer class="bg-surface border-t border-white/5 text-gray-400 py-12 mt-12 md:mt-20 pb-24 lg:pb-12">
+<footer class="{{ request()->routeIs('home') ? 'home-footer' : '' }} bg-surface border-t border-white/5 text-gray-400 py-12 mt-12 md:mt-20 pb-24 lg:pb-12">
     <div class="container-editorial">
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div class="{{ request()->routeIs('home') ? 'text-center' : 'grid grid-cols-1 md:grid-cols-4 gap-8' }}">
             <!-- Brand & About -->
             <div class="col-span-1 md:col-span-1 text-center md:text-start">
                 <h3 class="font-serif text-2xl font-bold text-primary tracking-wider uppercase mb-4">
@@ -26,6 +26,7 @@
                 </div>
             </div>
 
+            @unless(request()->routeIs('home'))
             <!-- Quick Links -->
             <div class="col-span-1 text-center md:text-start md:rtl:text-end">
                 <h4 class="text-primary font-semibold mb-4 tracking-wide uppercase">{{ __('messages.quick_links') }}
@@ -97,6 +98,7 @@
                     @endif
                 </ul>
             </div>
+            @endunless
         </div>
 
         <div class="border-t border-white/5 mt-12 pt-8 text-center text-xs text-gray-600 space-y-2">

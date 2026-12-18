@@ -1,6 +1,11 @@
 <?php
 
 return [
+    'selected_work' => 'Selected work',
+    'see_all' => 'View all',
+    'prev_photo' => 'Previous photo',
+    'next_photo' => 'Next photo',
+    'behind_lens_home' => 'Behind the lens',
     'home' => 'Home',
     'services' => 'Services',
     'gallery' => 'Gallery',

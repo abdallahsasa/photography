@@ -1,6 +1,11 @@
 <?php
 
 return [
+    'selected_work' => 'Seçili çalışmalar',
+    'see_all' => 'Tümünü gör',
+    'prev_photo' => 'Önceki fotoğraf',
+    'next_photo' => 'Sonraki fotoğraf',
+    'behind_lens_home' => 'Objektifin arkasında',
     'home' => 'Ana Sayfa',
     'services' => 'Hizmetler',
     'gallery' => 'Galeri',

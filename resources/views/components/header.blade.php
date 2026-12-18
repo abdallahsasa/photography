@@ -26,10 +26,13 @@
 >
     <header class="fixed inset-x-0 top-0 z-40 bg-dark/90 backdrop-blur-lg border-b border-white/5 pt-safe">
         <div class="container-editorial h-16 md:h-20 flex items-center justify-between gap-3">
+            @if(request()->routeIs('home'))
+                <div class="lg:hidden"><x-language-menu /></div>
+            @endif
             <!-- Logo -->
-            <a href="{{ route('home') }}" class="flex items-center gap-2 z-50 shrink-0" aria-label="{{ $settings->site_name ?? config('app.name') }}">
+            <a href="{{ route('home') }}" class="flex items-center gap-2 z-50 shrink-0 {{ request()->routeIs('home') ? 'max-lg:absolute max-lg:left-1/2 max-lg:-translate-x-1/2 max-lg:max-w-[46%]' : '' }}"  aria-label="{{ $settings->site_name ?? config('app.name') }}">
                 @if(file_exists(public_path('images/logo.png')))
-                    <img src="{{ asset('images/logo.png') }}" alt="{{ $settings->site_name ?? config('app.name') }}" width="140" height="56" class="h-11 sm:h-12 md:h-14 w-auto object-contain transition-transform hover:scale-105 duration-300">
+                    <img src="{{ asset('images/logo.png') }}" alt="{{ $settings->site_name ?? config('app.name') }}" width="140" height="56" class="h-12 sm:h-12 md:h-14 w-auto object-contain transition-transform hover:scale-105 duration-300">
                 @else
                     <span class="font-serif text-lg md:text-2xl font-bold tracking-wider uppercase text-primary">
                         {{ $settings->site_name ?? config('app.name') }}
@@ -40,7 +43,7 @@
             <!-- Desktop Navigation -->
             <nav aria-label="{{ __('messages.main_navigation') }}" class="hidden lg:flex items-center gap-4 xl:gap-6 font-medium text-sm xl:text-base text-gray-300">
                 <a href="{{ route('home') }}" class="hover:text-accent transition-colors whitespace-nowrap {{ request()->routeIs('home') ? 'text-accent' : '' }}">{{ __('messages.home') }}</a>
-                <a href="{{ route('services.index') }}" class="hover:text-accent transition-colors whitespace-nowrap {{ request()->routeIs('services.*') ? 'text-accent' : '' }}">{{ __('messages.services') }}</a>
+                <a href="{{ route('services.index') }}" class="hover:text-accent transition-colors whitespace-nowrap {{ request()->routeIs('services.*') ? 'text-accent' : '' }}">{{ __('messages.our_services') }}</a>
                 <a href="{{ route('gallery') }}" class="hover:text-accent transition-colors whitespace-nowrap {{ request()->routeIs('gallery') ? 'text-accent' : '' }}">{{ __('messages.gallery') }}</a>
                 <a href="{{ route('pricing') }}" class="hover:text-accent transition-colors whitespace-nowrap {{ request()->routeIs('pricing') ? 'text-accent' : '' }}">{{ __('messages.pricing') }}</a>
                 <a href="{{ route('about') }}" class="hover:text-accent transition-colors whitespace-nowrap {{ request()->routeIs('about') ? 'text-accent' : '' }}">{{ __('messages.about') }}</a>
@@ -51,44 +54,7 @@
                 <!-- Currency Switcher -->
                 <x-currency-switcher />
 
-                <!-- Language Switcher -->
-                <div class="relative" x-data="{ langOpen: false }" @click.outside="langOpen = false" @keydown.escape.window="langOpen = false">
-                    <button
-                        type="button"
-                        @click="langOpen = !langOpen"
-                        :aria-expanded="langOpen ? 'true' : 'false'"
-                        aria-haspopup="menu"
-                        aria-label="{{ __('messages.select_language') }}"
-                        class="flex items-center gap-1 min-h-[36px] px-2.5 py-1 rounded-full border border-white/10 bg-white/[0.03] hover:border-accent/50 hover:text-accent transition-colors text-gray-300 text-xs xl:text-sm"
-                    >
-                        <span>{{ strtoupper(app()->getLocale()) }}</span>
-                        <svg class="w-3.5 h-3.5 transition-transform duration-200" :class="langOpen ? 'rotate-180 text-accent' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                        </svg>
-                    </button>
-                    <div
-                        x-show="langOpen"
-                        x-cloak
-                        role="menu"
-                        x-transition:enter="transition ease-out duration-150"
-                        x-transition:enter-start="opacity-0 scale-95 -translate-y-1"
-                        x-transition:enter-end="opacity-100 scale-100 translate-y-0"
-                        class="absolute top-full end-0 mt-2 w-36 bg-card/95 backdrop-blur-xl border border-white/10 shadow-2xl rounded-xl overflow-hidden py-1.5 z-50"
-                    >
-                        @foreach(LaravelLocalization::getSupportedLocales() as $localeCode => $properties)
-                            <a
-                                role="menuitem"
-                                rel="alternate"
-                                hreflang="{{ $localeCode }}"
-                                href="{{ LaravelLocalization::getLocalizedURL($localeCode, null, [], true) }}"
-                                class="block px-4 py-2 text-sm hover:bg-white/5 hover:text-accent {{ app()->getLocale() === $localeCode ? 'text-accent bg-accent/10 font-medium' : 'text-gray-300' }}"
-                            >
-                                {{ $properties['native'] }}
-                            </a>
-                        @endforeach
-                    </div>
-                </div>
-
+                <x-language-menu />
                 <!-- CTA -->
                 <a href="{{ route('contact') }}" class="px-5 py-2.5 rounded-full font-semibold transition-colors duration-200 bg-accent text-dark hover:bg-primary whitespace-nowrap text-sm">
                     {{ __('messages.book_now') }}
@@ -97,7 +63,9 @@
 
             <!-- Mobile Right Controls: Compact Currency + Menu Button -->
             <div class="flex lg:hidden items-center gap-2">
-                <x-currency-switcher />
+                @unless(request()->routeIs('home'))
+                    <x-currency-switcher />
+                @endunless
 
                 <button
                     type="button"
@@ -154,7 +122,7 @@
         <!-- Drawer Links -->
         <div class="flex-1 flex flex-col items-center justify-center px-6 py-8 space-y-2 text-lg">
             <a @click="closeMenu()" href="{{ route('home') }}" class="w-full max-w-xs text-center py-3 rounded-xl hover:bg-white/5 transition-colors {{ request()->routeIs('home') ? 'text-accent font-semibold bg-accent/10' : 'text-gray-200' }}">{{ __('messages.home') }}</a>
-            <a @click="closeMenu()" href="{{ route('services.index') }}" class="w-full max-w-xs text-center py-3 rounded-xl hover:bg-white/5 transition-colors {{ request()->routeIs('services.*') ? 'text-accent font-semibold bg-accent/10' : 'text-gray-200' }}">{{ __('messages.services') }}</a>
+            <a @click="closeMenu()" href="{{ route('services.index') }}" class="w-full max-w-xs text-center py-3 rounded-xl hover:bg-white/5 transition-colors {{ request()->routeIs('services.*') ? 'text-accent font-semibold bg-accent/10' : 'text-gray-200' }}">{{ __('messages.our_services') }}</a>
             <a @click="closeMenu()" href="{{ route('gallery') }}" class="w-full max-w-xs text-center py-3 rounded-xl hover:bg-white/5 transition-colors {{ request()->routeIs('gallery') ? 'text-accent font-semibold bg-accent/10' : 'text-gray-200' }}">{{ __('messages.gallery') }}</a>
             <a @click="closeMenu()" href="{{ route('pricing') }}" class="w-full max-w-xs text-center py-3 rounded-xl hover:bg-white/5 transition-colors {{ request()->routeIs('pricing') ? 'text-accent font-semibold bg-accent/10' : 'text-gray-200' }}">{{ __('messages.pricing') }}</a>
             <a @click="closeMenu()" href="{{ route('about') }}" class="w-full max-w-xs text-center py-3 rounded-xl hover:bg-white/5 transition-colors {{ request()->routeIs('about') ? 'text-accent font-semibold bg-accent/10' : 'text-gray-200' }}">{{ __('messages.about') }}</a>

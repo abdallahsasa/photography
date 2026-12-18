@@ -98,4 +98,5 @@
         </div>
     </div>
 </div>
+@include('pages.partials.faq')
 @endsection
