@@ -28,6 +28,7 @@
         </picture>
     @endif
     <div class="absolute inset-0 -z-10 bg-gradient-to-t from-black/90 via-black/50 to-transparent"></div>
+    <x-christmas-effect />
     <div class="max-w-2xl">
         @if($settings?->address)
             <p class="flex items-center justify-center gap-3 text-sm font-medium text-amber-100 mb-3">

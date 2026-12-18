@@ -153,44 +153,37 @@
     transform: rotate(180deg);
 }
 
-/* Subtle Luxury Christmas Snowfall */
-@keyframes christmas-fall {
-    0% {
-        transform: translate3d(0, -10vh, 0);
-    }
-    50% {
-        transform: translate3d(14px, 50vh, 0);
-    }
-    100% {
-        transform: translate3d(-10px, 110vh, 0);
-    }
+/* Keep seasonal motion within the photo and stop after the entrance. */
+.holiday-sky svg { filter: drop-shadow(0 1px 3px #24170388); }
+.holiday-speck, .holiday-burst { position: absolute; opacity: 0; }
+.holiday-speck, .holiday-burst i {
+    width: 4px; height: 4px; background: #fff8df; border-radius: 50%;
+    box-shadow: 0 0 7px #f7ce75;
 }
-
-.christmas-flake {
-    position: absolute;
-    top: -12px;
-    border-radius: 9999px;
-    will-change: transform;
-    animation-name: christmas-fall;
-    animation-timing-function: linear;
-    animation-iteration-count: infinite;
+.holiday-speck:nth-child(odd) { width: 2px; height: 2px; }
+.holiday-burst { top: 62%; }
+.holiday-burst i { position: absolute; height: 9px; width: 2px; }
+@media (prefers-reduced-motion: no-preference) {
+    .holiday-speck { animation: winter-drift 3.6s ease-in both; }
+    .holiday-burst { animation: golden-burst 2.4s ease-out both; }
+    .holiday-pendant { transform-origin: 24px 0; animation: pendant-swing 2.2s ease-in-out 2; }
+    .holiday-star { animation: star-glow 2s ease-in-out 2; }
 }
-
-.christmas-flake--white {
-    background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.2) 70%, transparent 100%);
-    box-shadow: 0 0 6px rgba(255, 255, 255, 0.35);
+@keyframes winter-drift {
+    from { transform: translateY(-4px); opacity: 0; }
+    25% { opacity: .95; }
+    to { transform: translate(15px, 26svh); opacity: 0; }
 }
-
-.christmas-flake--gold {
-    background: radial-gradient(circle, rgba(212, 175, 55, 0.95) 0%, rgba(212, 175, 55, 0.25) 70%, transparent 100%);
-    box-shadow: 0 0 8px rgba(212, 175, 55, 0.45);
+@keyframes golden-burst {
+    from { transform: scale(.1); opacity: 0; }
+    24% { opacity: 1; }
+    to { transform: scale(1.45); opacity: 0; }
 }
+@keyframes pendant-swing { 25% { transform: rotate(4deg); } 75% { transform: rotate(-3deg); } }
+@keyframes star-glow { 50% { filter: drop-shadow(0 0 5px #ffe297); opacity: .7; } }
 
 /* Respect prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
-    .christmas-snow-layer {
-        display: none !important;
-    }
     html {
         scroll-behavior: auto;
     }

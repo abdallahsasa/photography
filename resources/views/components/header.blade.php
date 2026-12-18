@@ -25,16 +25,13 @@
     @keydown.escape.window="closeMenu()"
 >
     <header class="fixed inset-x-0 top-0 z-40 bg-dark/90 backdrop-blur-lg border-b border-white/5 pt-safe">
-        <div class="container-editorial h-16 md:h-20 flex items-center justify-between gap-3">
-            @if(request()->routeIs('home'))
-                <div class="lg:hidden"><x-language-menu /></div>
-            @endif
+        <div class="container-editorial h-16 md:h-20 flex items-center justify-between gap-1 lg:gap-3">
             <!-- Logo -->
-            <a href="{{ route('home') }}" class="flex items-center gap-2 z-50 shrink-0 {{ request()->routeIs('home') ? 'max-lg:absolute max-lg:left-1/2 max-lg:-translate-x-1/2 max-lg:max-w-[46%]' : '' }}"  aria-label="{{ $settings->site_name ?? config('app.name') }}">
+            <a href="{{ route('home') }}" class="flex min-w-0 items-center overflow-hidden" aria-label="{{ $settings->site_name ?? config('app.name') }}">
                 @if(file_exists(public_path('images/logo.png')))
-                    <img src="{{ asset('images/logo.png') }}" alt="{{ $settings->site_name ?? config('app.name') }}" width="140" height="56" class="h-12 sm:h-12 md:h-14 w-auto object-contain transition-transform hover:scale-105 duration-300">
+                    <img src="{{ asset('images/logo.png') }}" alt="{{ $settings->site_name ?? config('app.name') }}" width="140" height="56" class="h-12 md:h-14 w-auto min-w-0 object-contain transition-transform hover:scale-105 duration-300">
                 @else
-                    <span class="font-serif text-lg md:text-2xl font-bold tracking-wider uppercase text-primary">
+                    <span class="truncate font-serif text-lg md:text-2xl font-bold tracking-wider uppercase text-primary">
                         {{ $settings->site_name ?? config('app.name') }}
                     </span>
                 @endif
@@ -61,11 +58,9 @@
                 </a>
             </nav>
 
-            <!-- Mobile Right Controls: Compact Currency + Menu Button -->
-            <div class="flex lg:hidden items-center gap-2">
-                @unless(request()->routeIs('home'))
-                    <x-currency-switcher />
-                @endunless
+            <div class="flex lg:hidden items-center gap-1 shrink-0">
+                <x-currency-switcher variant="header" />
+                <x-language-menu />
 
                 <button
                     type="button"
@@ -105,7 +100,7 @@
     >
         <!-- Drawer Top Bar -->
         <div class="container-editorial h-16 flex items-center justify-between border-b border-white/10 shrink-0">
-            <span class="font-serif text-lg font-bold text-primary">{{ $settings->site_name ?? config('app.name') }}</span>
+            <span class="truncate font-serif text-lg font-bold text-primary">{{ $settings->site_name ?? config('app.name') }}</span>
             <button
                 type="button"
                 x-ref="closeBtn"

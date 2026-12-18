@@ -87,9 +87,6 @@
         {{ __('messages.skip_to_content') }}
     </a>
 
-    @unless(request()->routeIs('home'))
-        <x-christmas-effect />
-    @endunless
     <x-header />
 
     <main id="main-content" class="flex-grow pb-20 lg:pb-0">
